@@ -11,7 +11,7 @@ backend:
 locale: pt
 site_url: https://www.mulungu.org.br
 display_url: https://www.mulungu.org.br
-logo_url: https://www.mulungu.org.br/img/logo-vertical.png
+logo_url: https://www.mulungu.org.br/img/logo-horizontal.png
 media_folder: img
 public_folder: /img
 collections:
