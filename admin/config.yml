@@ -43,7 +43,7 @@ collections:
         widget: text
       - name: foto
         label: Foto do topo
-        hint: Clique na foto para trocar. Prefira foto em pé (vertical), com gente e boa luz. Envie fotos de até 1 MB para o site carregar rápido.
+        hint: Para trocar, clique em Escolha uma imagem diferente. Prefira foto em pé (vertical), com gente e boa luz. Envie fotos de até 1 MB para o site carregar rápido.
         widget: image
         choose_url: false
       collapsed: false
@@ -64,12 +64,14 @@ collections:
         choose_url: false
       - name: paragrafos
         label: Parágrafos
-        hint: Cada caixa é um parágrafo. Use o botão Adicionar para criar um novo, a lixeira para apagar e arraste pelos pontinhos para mudar a ordem.
+        hint: Cada caixa é um parágrafo. Use o botão Adicionar para criar um novo, o X para apagar e arraste pelos tracinhos (=) para mudar a ordem.
         widget: list
         field:
           name: item
-          label: Parágrafos
+          label: Parágrafo
           widget: text
+        collapsed: false
+        label_singular: parágrafo
       - name: citacao
         label: Frase em destaque
         hint: Aparece num quadro com borda laranja. Deixe em branco se não quiser o quadro.
@@ -89,9 +91,10 @@ collections:
         label: Legenda
         hint: 'O que o número significa. Exemplo: artesãs atendidas'
         widget: string
-      label_singular: item
+      label_singular: número
       add_to_top: false
       summary: '{{fields.valor}}'
+      collapsed: false
     - name: eixos
       label: 4. Eixos de atuação
       hint: Os quatro cartões coloridos. As cores e os símbolos de cada eixo são fixos, pela identidade visual. Aqui você muda só os textos e as fotos.
@@ -197,8 +200,10 @@ collections:
         widget: list
         field:
           name: item
-          label: Itens da lista
+          label: Item
           widget: string
+        collapsed: false
+        label_singular: item
       - name: botao
         label: Texto do botão
         hint: 'Exemplo: Acompanhe as edições'
@@ -236,16 +241,20 @@ collections:
         widget: list
         field:
           name: item
-          label: Parágrafos
+          label: Parágrafo
           widget: text
+        collapsed: false
+        label_singular: parágrafo
       - name: etiquetas
         label: Etiquetas
         hint: As pílulas bege abaixo do texto. Use palavras curtas.
         widget: list
         field:
           name: item
-          label: Etiquetas
+          label: Etiqueta
           widget: string
+        collapsed: false
+        label_singular: etiqueta
       - name: foto
         label: Foto
         hint: Foto horizontal funciona melhor.
@@ -297,7 +306,7 @@ collections:
         collapsed: false
       - name: colegiado
         label: Colegiado Executivo
-        hint: Cada bloco é uma pessoa. Clique em Adicionar para incluir alguém, na lixeira para remover e arraste para mudar a ordem.
+        hint: Cada bloco é uma pessoa. Clique em Adicionar para incluir alguém, no X para remover e arraste pelos tracinhos (=) para mudar a ordem.
         widget: list
         fields:
         - name: nome
@@ -317,25 +326,30 @@ collections:
           widget: image
           required: false
           choose_url: false
-        label_singular: item
+        label_singular: pessoa
         add_to_top: false
         summary: '{{fields.nome}}'
+        collapsed: false
       - name: conselho_consultivo
         label: Conselho Consultivo
         hint: Um nome por caixa.
         widget: list
         field:
           name: item
-          label: Conselho Consultivo
+          label: Nome
           widget: string
+        collapsed: false
+        label_singular: nome
       - name: conselho_fiscal
         label: Conselho Fiscal
         hint: Um nome por caixa.
         widget: list
         field:
           name: item
-          label: Conselho Fiscal
+          label: Nome
           widget: string
+        collapsed: false
+        label_singular: nome
       collapsed: false
     - name: transparencia
       label: 9. Transparência
@@ -357,9 +371,10 @@ collections:
         - name: valor
           label: Informação
           widget: string
-        label_singular: item
+        label_singular: dado
         add_to_top: false
         summary: '{{fields.rotulo}}'
+        collapsed: false
       collapsed: false
     - name: contato
       label: 10. Contato
