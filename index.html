@@ -3,24 +3,442 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Instituto Mulungu | Em breve</title>
-<meta name="description" content="Instituto Mulungu. Nosso site está sendo construído.">
+<title>Instituto Mulungu | Ancestralidade, Educação, Economia Criativa e Território</title>
+<meta name="description" content="O Instituto Mulungu é uma organização da sociedade civil sem fins lucrativos de Paulo Afonso, Bahia, que atua com ancestralidade, educação, economia criativa e território.">
+<meta property="og:title" content="Instituto Mulungu">
+<meta property="og:description" content="O Mulungu floresce no semiárido quando tudo parece seco.">
+<meta property="og:image" content="img/hero-lago.jpg">
+<link rel="icon" type="image/png" href="img/simbolo-m.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: Georgia, "Times New Roman", serif; background: #f6f1e9; color: #3b2a20; text-align: center; padding: 2rem; }
-.box { max-width: 560px; }
-.flor { width: 56px; height: 56px; margin: 0 auto 1.5rem; border-radius: 50%; background: radial-gradient(circle, #e2553a 40%, #b8341f 100%); }
-h1 { font-size: 2.2rem; font-weight: normal; letter-spacing: .02em; margin-bottom: .75rem; }
-p { font-family: Arial, Helvetica, sans-serif; font-size: 1.05rem; line-height: 1.6; color: #6b5444; }
-.linha { width: 60px; height: 2px; background: #b8341f; margin: 1.5rem auto; }
+:root{
+  --malva:#9C6173; --azul:#286BBF; --mostarda:#DA8B01; --laranja:#E35000;
+  --terracota:#AC2B00; --rosa:#F159A8; --verde:#187D33; --oliva:#8C9111; --creme:#FFECCC;
+  --tinta:#2B1A12; --tinta-suave:#5E4638; --papel:#FFF7EA;
+  --display:'Oswald',Impact,sans-serif; --texto:'Manrope',system-ui,sans-serif;
+  --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);color:var(--tinta);background:var(--papel);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.kicker{font-family:var(--texto);font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-transform:uppercase;line-height:1.02;letter-spacing:.005em}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+h3{font-size:1.6rem}
+p+p{margin-top:1em}
+.btn{display:inline-block;font-weight:700;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 26px;border-radius:999px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-cheio{background:var(--terracota);color:var(--creme)}
+.btn-cheio:hover{background:var(--laranja)}
+.btn-linha{border:2px solid var(--terracota);color:var(--terracota)}
+
+/* Marcas: PNG usado como máscara para colorir com a paleta */
+.marca{display:block;background:currentColor;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+.m-horizontal{--src:url(img/logo-horizontal.png);aspect-ratio:1935/470}
+.m-vertical{--src:url(img/logo-vertical.png);aspect-ratio:645/827}
+.m-conexao{--src:url(img/logo-conexao-h.png);aspect-ratio:856/301}
+.m-simbolo{--src:url(img/simbolo-m.png);aspect-ratio:824/435}
+.s-ancestralidade{--src:url(img/eixo-ancestralidade.png);aspect-ratio:393/379}
+.s-educacao{--src:url(img/eixo-educacao.png);aspect-ratio:296/346}
+.s-economia{--src:url(img/eixo-economia-criativa.png);aspect-ratio:381/283}
+.s-territorio{--src:url(img/eixo-territorio.png);aspect-ratio:421/196}
+
+/* Topo */
+header{position:sticky;top:0;z-index:50;background:rgba(255,247,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(172,43,0,.12)}
+.topo{display:flex;align-items:center;justify-content:space-between;height:76px}
+.topo .m-horizontal{width:190px;color:var(--terracota)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{text-decoration:none;font-weight:600;font-size:.9rem;color:var(--tinta-suave)}
+nav a:hover{color:var(--terracota)}
+.menu-btn{display:none;background:none;border:0;font:700 .85rem var(--texto);letter-spacing:.15em;color:var(--terracota);cursor:pointer}
+
+/* Abertura */
+.hero{padding:72px 0 88px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero .kicker{color:var(--laranja)}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.4rem);color:var(--terracota);margin:18px 0 26px}
+.hero p.lead{font-size:1.2rem;max-width:34ch;color:var(--tinta-suave)}
+.hero .acoes{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero figure{position:relative}
+.hero figure img{border-radius:220px 220px 18px 18px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero .m-simbolo{position:absolute;width:150px;color:var(--laranja);left:-48px;bottom:36px}
+.faixa-eixos{display:flex;height:10px}
+.faixa-eixos span{flex:1}
+
+/* Quem somos */
+.sobre{padding:110px 0;background:var(--creme)}
+.sobre .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.sobre .kicker{color:var(--terracota)}
+.sobre h2{color:var(--terracota);margin:14px 0 0}
+.sobre img{border-radius:18px;margin-top:34px;aspect-ratio:16/10;object-fit:cover}
+.citacao{margin-top:34px;padding:26px 28px;border-left:6px solid var(--laranja);background:var(--papel);border-radius:0 14px 14px 0;font-family:var(--display);font-size:1.45rem;text-transform:uppercase;line-height:1.2;color:var(--terracota)}
+
+/* Números */
+.numeros{background:var(--terracota);color:var(--creme);padding:64px 0}
+.numeros .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.numeros strong{display:block;font-family:var(--display);font-size:3.2rem;line-height:1;color:var(--mostarda)}
+.numeros span{font-size:.95rem}
+
+/* Eixos */
+.eixos{padding:110px 0}
+.eixos header.sec{position:static;background:none;border:0;backdrop-filter:none;max-width:720px;margin-bottom:56px}
+.eixos .kicker{color:var(--laranja)}
+.eixos h2{color:var(--terracota);margin:14px 0 16px}
+.grade-eixos{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.eixo{border-radius:22px;overflow:hidden;background:#fff;display:grid;grid-template-rows:auto 1fr;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.eixo .foto{position:relative;height:250px}
+.eixo .foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.eixo .foto::after{content:"";position:absolute;inset:0;background:var(--cor);mix-blend-mode:multiply;opacity:.55}
+.eixo .foto .marca{position:absolute;z-index:2;width:78px;right:24px;bottom:22px;color:#fff}
+.eixo .corpo{padding:30px 30px 34px;border-top:8px solid var(--cor)}
+.eixo .kicker{color:var(--cor)}
+.eixo h3{color:var(--tinta);margin:8px 0 12px;font-size:2rem}
+.eixo .tag{font-weight:700;color:var(--cor);margin-bottom:10px}
+.paleta{display:flex;gap:6px;margin-top:22px}
+.paleta i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.06)}
+.e-ancestralidade{--cor:var(--laranja)}
+.e-educacao{--cor:var(--azul)}
+.e-economia{--cor:var(--rosa)}
+.e-territorio{--cor:var(--terracota)}
+.transversal{margin-top:34px;padding:24px 28px;border-radius:16px;background:var(--creme);display:flex;gap:18px;align-items:center}
+.transversal .m-simbolo{width:70px;flex:none;color:var(--verde)}
+
+/* Programas */
+.programa{padding:110px 0}
+.programa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.programa img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.conexao{background:var(--mostarda);color:var(--tinta)}
+.conexao .m-conexao{width:300px;color:var(--terracota);margin-bottom:26px}
+.conexao .kicker{color:var(--terracota)}
+.conexao ul{list-style:none;margin:24px 0 30px}
+.conexao li{padding:12px 0;border-bottom:1px solid rgba(43,26,18,.18);font-weight:600}
+.conexao li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--terracota);margin-right:12px}
+.conexao .btn-cheio{background:var(--terracota)}
+.escola{background:var(--papel)}
+.escola .wrap{grid-template-columns:1fr 1fr}
+.escola figure{order:-1}
+.escola img{aspect-ratio:3/2}
+.escola .kicker{color:var(--verde)}
+.escola h2{color:var(--verde);margin:14px 0 20px}
+.selos{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.selos span{background:var(--creme);border-radius:999px;padding:8px 16px;font-size:.85rem;font-weight:700;color:var(--tinta-suave)}
+
+/* Destaque AXIA */
+.destaque{background:var(--azul);color:#fff;padding:56px 0}
+.destaque .wrap{display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.destaque p{max-width:720px;font-size:1.1rem}
+.destaque strong{font-family:var(--display);font-size:2rem;text-transform:uppercase;display:block;line-height:1.1;margin-bottom:8px}
+
+/* Equipe */
+.equipe{padding:110px 0;background:var(--creme)}
+.equipe .kicker{color:var(--terracota)}
+.equipe h2{color:var(--terracota);margin:14px 0 40px}
+.diretora{display:grid;grid-template-columns:320px 1fr;gap:44px;align-items:center;background:var(--papel);border-radius:24px;padding:30px;margin-bottom:44px}
+.foto-pessoa{aspect-ratio:1;border-radius:50%;background:var(--cor,var(--laranja));display:grid;place-items:center;overflow:hidden}
+.foto-pessoa .m-simbolo{width:46%;color:var(--creme);opacity:.9}
+.foto-pessoa img{width:100%;height:100%;object-fit:cover}
+.diretora h3{font-size:2.4rem;color:var(--terracota)}
+.cargo{font-weight:700;color:var(--laranja);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;margin:6px 0 14px}
+.em-breve{color:var(--tinta-suave);font-style:italic}
+.grade-equipe{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.pessoa{text-align:center}
+.pessoa .foto-pessoa{width:78%;margin:0 auto 16px}
+.pessoa h4{font-size:1.05rem;line-height:1.3}
+.pessoa .cargo{margin:6px 0 8px;font-size:.72rem}
+.pessoa p{font-size:.9rem}
+.conselhos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}
+.conselhos div{background:var(--papel);border-radius:18px;padding:26px 28px}
+.conselhos h4{font-family:var(--display);text-transform:uppercase;font-size:1.3rem;color:var(--terracota);margin-bottom:10px}
+.conselhos li{list-style:none;padding:6px 0;border-bottom:1px dashed rgba(94,70,56,.25)}
+
+/* Transparência */
+.transparencia{padding:100px 0}
+.transparencia .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.transparencia .kicker{color:var(--malva)}
+.transparencia h2{color:var(--malva);margin:14px 0}
+.dados{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dados div{background:#fff;border-radius:16px;padding:20px 22px;border-top:5px solid var(--malva)}
+.dados small{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--malva);margin-bottom:6px}
+
+/* Contato */
+.contato{background:var(--terracota);color:var(--creme);padding:100px 0 0;overflow:hidden}
+.contato .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.contato h2{color:var(--creme);margin:14px 0 18px}
+.contato .kicker{color:var(--mostarda)}
+.contato .btn-cheio{background:var(--creme);color:var(--terracota)}
+.contato .m-vertical{width:min(300px,70%);color:var(--creme);margin-left:auto}
+.canais{display:grid;gap:12px;margin-top:28px}
+.canais a,.canais span{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:600}
+.canais b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,236,204,.15);font-size:.8rem}
+footer{margin-top:90px;padding:26px 0;border-top:1px solid rgba(255,236,204,.2);font-size:.85rem}
+footer .wrap{display:flex !important;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{text-decoration:none;opacity:.85}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--papel);padding:18px 24px 26px;border-bottom:1px solid rgba(172,43,0,.15)}
+  nav.aberto{display:block}
+  nav ul{flex-direction:column;gap:14px}
+  .menu-btn{display:block}
+  .hero .wrap,.sobre .wrap,.programa .wrap,.transparencia .wrap,.contato .wrap,.diretora{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+  .hero .m-simbolo{width:100px;left:-10px}
+  .numeros .wrap{grid-template-columns:1fr 1fr;gap:34px}
+  .grade-eixos,.conselhos,.dados{grid-template-columns:1fr}
+  .grade-equipe{grid-template-columns:1fr 1fr}
+  .diretora .foto-pessoa{max-width:240px;margin:0 auto}
+  .escola figure{order:0}
+  .contato .m-vertical{margin:0 auto 0 0;width:180px}
+  .sobre,.eixos,.programa,.equipe{padding:72px 0}
+}
 </style>
 </head>
 <body>
-<div class="box">
-<div class="flor"></div>
-<h1>Instituto Mulungu</h1>
-<div class="linha"></div>
-<p>Nosso site está sendo construído com carinho.<br>Em breve, você conhece mais sobre o nosso trabalho por aqui.</p>
-</div>
+
+<header>
+  <div class="wrap topo">
+    <a href="#inicio" aria-label="Instituto Mulungu, início"><span class="marca m-horizontal" role="img" aria-label="Instituto Mulungu"></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">MENU</button>
+    <nav id="menu">
+      <ul>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#eixos">Eixos</a></li>
+        <li><a href="#conexao">Conexão Mulungu</a></li>
+        <li><a href="#escola">Escola Criativa</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#transparencia">Transparência</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Paulo Afonso, Bahia · Semiárido</span>
+      <h1>O Mulungu floresce no semiárido quando tudo parece seco.</h1>
+      <p class="lead">Somos uma organização da sociedade civil que cuida da memória, dos saberes e da economia criativa do território, para que a energia que nasce aqui volte para quem sempre a gerou.</p>
+      <div class="acoes">
+        <a class="btn btn-cheio" href="#quem-somos">Conheça o Instituto</a>
+        <a class="btn btn-linha" href="#contato">Seja parceiro</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/hero-lago.jpg" alt="Duas pessoas com tambores às margens do lago, vestidas de branco">
+      <span class="marca m-simbolo" aria-hidden="true"></span>
+    </figure>
+  </div>
+</section>
+<div class="faixa-eixos" aria-hidden="true"><span style="background:var(--laranja)"></span><span style="background:var(--azul)"></span><span style="background:var(--rosa)"></span><span style="background:var(--terracota)"></span></div>
+
+<section class="sobre" id="quem-somos">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Quem somos</span>
+      <h2>Um nome que é território e memória</h2>
+      <img src="img/origem.jpg" alt="Pés descalços sobre a terra do sertão, ao lado de uma casa de taipa">
+    </div>
+    <div>
+      <p>Paulo Afonso fica no encontro de quatro estados, numa das regiões de menor IDH do país. É uma cidade construída pela expansão energética e que, diferente de outras cidades de projeto, não se esvaziou: virou cidade viva, com bairros, cultura e memória.</p>
+      <p>Um desses bairros é o Mulungu, que dá nome ao Instituto. Ele nasceu do deslocamento de comunidades e povos tradicionais para a formação do lago da Usina PA IV. É, ele mesmo, uma cicatriz viva de como a energia chegou ao território.</p>
+      <p>Daí vem a contradição que nos move: somos o território que levou luz ao Brasil e ainda falta energia para sustentar quem sempre viveu aqui. Os povos Kariri-Xocó, Truká-Tupan e Pankararé seguem presentes, artesãs ainda vendem por pouco o que vale muito, e a desigualdade continua visível nas ruas.</p>
+      <p>O Instituto Mulungu nasceu em dezembro de 2025 para transformar essa história em caminho: valorizar saberes ancestrais, formar pessoas, fortalecer a economia criativa e cuidar do território, a partir do bairro Mulungu e com os olhos abertos para o Brasil, a América Latina, o Caribe e a África.</p>
+      <div class="citacao">Toda ação educativa é um ato de curadoria. Escolher o que se ensina é escolher que mundo se quer construir.</div>
+    </div>
+  </div>
+</section>
+
+<section class="numeros" aria-label="O Instituto em números">
+  <div class="wrap">
+    <div><strong>2025</strong><span>ano de fundação</span></div>
+    <div><strong>4</strong><span>eixos de atuação</span></div>
+    <div><strong>5</strong><span>diretorias</span></div>
+    <div><strong>4</strong><span>estados no nosso entorno</span></div>
+  </div>
+</section>
+
+<section class="eixos" id="eixos">
+  <div class="wrap">
+    <header class="sec">
+      <span class="kicker">Quatro eixos, uma mesma raiz</span>
+      <h2>Como atuamos</h2>
+      <p>Cada eixo tem símbolo e cores próprias, mas todos nascem do mesmo chão: o território e as pessoas que fazem dele um lugar de vida.</p>
+    </header>
+    <div class="grade-eixos">
+      <article class="eixo e-ancestralidade">
+        <div class="foto"><img src="img/ancestralidade.jpg" alt="Duas mãos se encontrando, em preto e branco"><span class="marca s-ancestralidade" aria-hidden="true"></span></div>
+        <div class="corpo">
+          <span class="kicker">Eixo 01</span>
+          <h3>Ancestralidade</h3>
+          <p class="tag">Memória que orienta o futuro.</p>
+          <p>Valorizamos a ancestralidade e a espiritualidade dos povos afro-brasileiros, quilombolas e indígenas, e guardamos a memória oral das comunidades como patrimônio vivo, não como peça de museu.</p>
+          <div class="paleta" aria-hidden="true"><i style="background:var(--malva)"></i><i style="background:var(--mostarda)"></i><i style="background:var(--laranja)"></i><i style="background:var(--terracota)"></i><i style="background:var(--creme)"></i></div>
+        </div>
+      </article>
+      <article class="eixo e-educacao">
+        <div class="foto"><img src="img/educacao.jpg" alt="Mãos de adulto e criança moldando barro juntas"><span class="marca s-educacao" aria-hidden="true"></span></div>
+        <div class="corpo">
+          <span class="kicker">Eixo 02</span>
+          <h3>Educação</h3>
+          <p class="tag">Troca de saberes e formação.</p>
+          <p>Encontros, cursos e programas de formação para crianças, jovens e adultos nas artes, na economia criativa, nas ciências e nos saberes do território.</p>
+          <div class="paleta" aria-hidden="true"><i style="background:var(--azul)"></i><i style="background:var(--mostarda)"></i><i style="background:var(--laranja)"></i><i style="background:var(--terracota)"></i><i style="background:var(--creme)"></i></div>
+        </div>
+      </article>
+      <article class="eixo e-economia">
+        <div class="foto"><img src="img/economia-criativa.jpg" alt="Cestos de palha trançados, em preto e branco"><span class="marca s-economia" aria-hidden="true"></span></div>
+        <div class="corpo">
+          <span class="kicker">Eixo 03</span>
+          <h3>Economia Criativa</h3>
+          <p class="tag">Cultura como geração de valor.</p>
+          <p>Mapeamos quem produz cultura, criamos circuitos de venda e tecnologias sociais para que artesãs, artistas e produtores conheçam seu custo, seu cliente e sua rede.</p>
+          <div class="paleta" aria-hidden="true"><i style="background:var(--azul)"></i><i style="background:var(--verde)"></i><i style="background:var(--oliva)"></i><i style="background:var(--rosa)"></i><i style="background:var(--laranja)"></i><i style="background:var(--mostarda)"></i><i style="background:var(--creme)"></i></div>
+        </div>
+      </article>
+      <article class="eixo e-territorio">
+        <div class="foto"><img src="img/territorio.jpg" alt="Retrato de uma anciã indígena com cocar, em preto e branco"><span class="marca s-territorio" aria-hidden="true"></span></div>
+        <div class="corpo">
+          <span class="kicker">Eixo 04</span>
+          <h3>Território</h3>
+          <p class="tag">Pertencimento, cuidado e transformação.</p>
+          <p>Atuamos a partir do bairro Mulungu na defesa de direitos, na memória dos lugares e no cuidado com a vida, a natureza e as diferenças culturais, hoje e para as próximas gerações.</p>
+          <div class="paleta" aria-hidden="true"><i style="background:var(--malva)"></i><i style="background:var(--azul)"></i><i style="background:var(--mostarda)"></i><i style="background:var(--terracota)"></i><i style="background:var(--verde)"></i><i style="background:var(--oliva)"></i><i style="background:var(--creme)"></i></div>
+        </div>
+      </article>
+    </div>
+    <div class="transversal">
+      <span class="marca m-simbolo" aria-hidden="true"></span>
+      <p><strong>Clima e sustentabilidade atravessam tudo.</strong> Em cada eixo, buscamos o uso responsável dos recursos naturais e o equilíbrio do clima no semiárido.</p>
+    </div>
+  </div>
+</section>
+
+<section class="programa conexao" id="conexao">
+  <div class="wrap">
+    <div>
+      <span class="marca m-conexao" role="img" aria-label="Conexão Mulungu"></span>
+      <span class="kicker">Nosso primeiro programa</span>
+      <h2 style="margin:14px 0 18px;color:var(--terracota)">Festa, música, tradição e renda</h2>
+      <p>O Conexão Mulungu junta quem produz cultura e quem quer conhecer, comprar e celebrar o que nasce no território. É encontro, é vitrine e é circuito de comercialização.</p>
+      <ul>
+        <li>Mapeamento de produtores culturais</li>
+        <li>Feirinha criativa e artesanal</li>
+        <li>Shows e atrações do território</li>
+        <li>Tecnologias sociais para o microempreendedor criativo</li>
+      </ul>
+      <a class="btn btn-cheio" href="https://www.instagram.com/instituto.mulungu/" target="_blank" rel="noopener">Acompanhe as edições</a>
+    </div>
+    <figure><img src="img/conexao.jpg" alt="Homem vestido de branco tocando tambor e sorrindo"></figure>
+  </div>
+</section>
+
+<section class="programa escola" id="escola">
+  <div class="wrap">
+    <figure><img src="img/escola-criativa.jpg" alt="Artesão sentado em ateliê de cerâmica, cercado de potes de barro"></figure>
+    <div>
+      <span class="kicker">Em construção</span>
+      <h2>Empreendimento Criativo Escola</h2>
+      <p>Uma casa com quintal, loja e espaço de aprendizado, onde artesanato indígena, culinária ancestral e produção cultural convivem com formação e geração de renda.</p>
+      <p>É o lugar onde o saber vira ofício e o ofício vira sustento.</p>
+      <div class="selos"><span>Artesanato indígena</span><span>Culinária ancestral</span><span>Produção cultural</span><span>Formação</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="destaque">
+  <div class="wrap">
+    <p><strong>Programa de Aceleração Social AXIA Energia</strong>O Instituto Mulungu foi uma das 40 organizações aprovadas no programa, em parceria com o Instituto Phomenta. Uma jornada de fortalecimento em gestão, captação e comunicação.</p>
+  </div>
+</section>
+
+<section class="equipe" id="equipe">
+  <div class="wrap">
+    <span class="kicker">Quem faz o Mulungu</span>
+    <h2>Nossa equipe</h2>
+
+    <article class="diretora">
+      <div class="foto-pessoa" style="--cor:var(--laranja)"><span class="marca m-simbolo" aria-hidden="true"></span></div>
+      <div>
+        <h3>Suzana Santana de Lima</h3>
+        <p class="cargo">Diretora Executiva</p>
+        <p class="em-breve">Apresentação da diretora em breve.</p>
+      </div>
+    </article>
+
+    <div class="grade-equipe">
+      <article class="pessoa"><div class="foto-pessoa" style="--cor:var(--azul)"><span class="marca m-simbolo" aria-hidden="true"></span></div><h4>Emilly Beatrice de Brito Evaristo</h4><p class="cargo">Diretora Executiva Adjunta</p><p class="em-breve">Apresentação em breve.</p></article>
+      <article class="pessoa"><div class="foto-pessoa" style="--cor:var(--rosa)"><span class="marca m-simbolo" aria-hidden="true"></span></div><h4>Augusto Flávio da Silva Roque</h4><p class="cargo">Diretor Criativo</p><p class="em-breve">Apresentação em breve.</p></article>
+      <article class="pessoa"><div class="foto-pessoa" style="--cor:var(--terracota)"><span class="marca m-simbolo" aria-hidden="true"></span></div><h4>Romildo Alves de Barros Júnior</h4><p class="cargo">Diretor Administrativo-Financeiro</p><p class="em-breve">Apresentação em breve.</p></article>
+      <article class="pessoa"><div class="foto-pessoa" style="--cor:var(--verde)"><span class="marca m-simbolo" aria-hidden="true"></span></div><h4>Paula Carolina Pereira Braga</h4><p class="cargo">Diretora Adm.-Financeira Adjunta</p><p class="em-breve">Apresentação em breve.</p></article>
+    </div>
+
+    <div class="conselhos">
+      <div>
+        <h4>Conselho Consultivo</h4>
+        <ul><li>Cláudio José Barbosa da Silva</li><li>Mardo David Oliveira e Silva Carneiro</li><li>Bruno Cardoso Gonçalves da Rocha</li></ul>
+      </div>
+      <div>
+        <h4>Conselho Fiscal</h4>
+        <ul><li>Carlos Henrique Alves Limeira</li><li>Carlos Henrique Brandão Gomes</li><li>José Alan Cavalcanti de Brito</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="transparencia" id="transparencia">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Transparência</span>
+      <h2>Dados institucionais</h2>
+      <p>Trabalhamos com legalidade, transparência, impessoalidade, moralidade, publicidade, economicidade e eficiência. Relatórios e documentos serão publicados aqui.</p>
+    </div>
+    <div class="dados">
+      <div><small>Nome</small>Instituto Mulungu: Ancestralidade, Território, Clima e Economia Criativa (IMU)</div>
+      <div><small>Natureza</small>Associação civil sem fins lucrativos, de caráter científico-cultural</div>
+      <div><small>CNPJ</small>67.949.001/0001-58</div>
+      <div><small>Fundação</small>12 de dezembro de 2025</div>
+      <div><small>Sede</small>Paulo Afonso, Bahia</div>
+      <div><small>Documentos</small><span class="em-breve">Estatuto e relatórios em breve</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Vamos construir juntos</span>
+      <h2>Seja parceiro do Mulungu</h2>
+      <p>Empresas, instituições, coletivos e pessoas que acreditam no território podem apoiar como parceiras, financiadoras ou associadas colaboradoras.</p>
+      <div class="canais">
+        <a href="https://www.instagram.com/instituto.mulungu/" target="_blank" rel="noopener"><b>IG</b>@instituto.mulungu</a>
+        <span><b>@</b>E-mail institucional em breve</span>
+        <span><b>📍</b>Paulo Afonso, Bahia</span>
+      </div>
+    </div>
+    <span class="marca m-vertical" role="img" aria-label="Instituto Mulungu"></span>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span>Instituto Mulungu · Organização da Sociedade Civil sem fins lucrativos · CNPJ 67.949.001/0001-58</span>
+      <a href="https://www.mulungu.org.br">www.mulungu.org.br</a>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script>
+const btn=document.querySelector('.menu-btn'),nav=document.getElementById('menu');
+btn.addEventListener('click',()=>{const a=nav.classList.toggle('aberto');btn.setAttribute('aria-expanded',a)});
+nav.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{nav.classList.remove('aberto');btn.setAttribute('aria-expanded',false)}));
+</script>
 </body>
 </html>
