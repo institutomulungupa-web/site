@@ -544,7 +544,7 @@ collections:
       label: 11. Aparência (fontes e letras)
       hint: Muda o visual de todos os textos do site de uma vez. Use com cuidado e confira na pré-visualização ao lado. Com os campos de fonte vazios, o site usa as fontes padrão.
       widget: object
-      collapsed: true
+      collapsed: false
       fields:
       - name: titulos_maiusculas
         label: Títulos em letras maiúsculas
