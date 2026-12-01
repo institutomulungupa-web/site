@@ -6,143 +6,208 @@ media:
 content:
   - name: site
     label: Conteúdo do site
+    description: "Aqui você edita os textos, as fotos e a equipe do site. Mude o que precisar e clique em Salvar, no canto superior direito. Em 1 a 2 minutos a mudança aparece em www.mulungu.org.br. O layout e as cores da marca ficam protegidos, então pode editar sem medo."
     type: file
     path: _data/site.yml
     format: yaml
     fields:
       - name: abertura
-        label: Abertura (topo do site)
+        label: "1. Abertura (topo do site)"
+        description: "É a primeira coisa que as pessoas veem ao entrar no site. Use frases curtas e fortes."
         type: object
         fields:
-          - { name: localizacao, label: Texto pequeno acima do título, type: string }
-          - { name: titulo, label: Frase principal, type: text }
-          - { name: texto, label: Texto de apresentação, type: text }
-          - { name: foto, label: Foto do topo, type: image }
+          - name: localizacao
+            label: Texto pequeno acima do título
+            description: "Aparece em letras pequenas e espaçadas. Exemplo: Paulo Afonso, Bahia · Semiárido"
+            type: string
+          - name: titulo
+            label: Frase principal
+            description: "A frase grande do topo. O ideal é ter até 12 palavras."
+            type: text
+          - name: texto
+            label: Texto de apresentação
+            description: "Duas ou três linhas explicando quem é o Instituto. Fica logo abaixo da frase principal."
+            type: text
+          - name: foto
+            label: Foto do topo
+            description: "Clique na foto para trocar. Prefira foto em pé (vertical), com gente e boa luz. Envie fotos de até 1 MB para o site carregar rápido."
+            type: image
 
       - name: quem_somos
-        label: Quem somos
+        label: "2. Quem somos"
+        description: "Seção que conta a história do Instituto e a origem do nome Mulungu."
         type: object
         fields:
-          - { name: titulo, label: Título, type: string }
-          - { name: foto, label: Foto, type: image }
-          - { name: paragrafos, label: Parágrafos, type: text, list: true }
-          - { name: citacao, label: Frase em destaque, type: text }
+          - name: titulo
+            label: Título
+            type: string
+          - name: foto
+            label: Foto
+            description: "Foto horizontal (deitada) funciona melhor aqui."
+            type: image
+          - name: paragrafos
+            label: Parágrafos
+            description: "Cada caixa é um parágrafo. Use o botão Adicionar para criar um novo, a lixeira para apagar e arraste pelos pontinhos para mudar a ordem."
+            type: text
+            list: true
+          - name: citacao
+            label: Frase em destaque
+            description: "Aparece num quadro com borda laranja. Deixe em branco se não quiser o quadro."
+            type: text
 
       - name: numeros
-        label: Números do Instituto
+        label: "3. Números do Instituto"
+        description: "A faixa vermelha com números grandes. Para incluir mais um, clique em Adicionar. Use no máximo 4 para ficar equilibrado."
         type: object
         list: true
         fields:
-          - { name: valor, label: Número, type: string }
-          - { name: legenda, label: Legenda, type: string }
+          - name: valor
+            label: Número
+            description: "Só o número. Exemplo: 120"
+            type: string
+          - name: legenda
+            label: Legenda
+            description: "O que o número significa. Exemplo: artesãs atendidas"
+            type: string
 
       - name: eixos
-        label: Eixos de atuação
+        label: "4. Eixos de atuação"
+        description: "Os quatro cartões coloridos. As cores e os símbolos de cada eixo são fixos, pela identidade visual. Aqui você muda só os textos e as fotos."
         type: object
         fields:
-          - { name: introducao, label: Texto de introdução, type: text }
+          - name: introducao
+            label: Texto de introdução
+            description: "Aparece logo abaixo do título Como atuamos."
+            type: text
           - name: ancestralidade
             label: Eixo Ancestralidade
             type: object
             fields:
-              - { name: frase, label: Frase, type: string }
-              - { name: texto, label: Texto, type: text }
-              - { name: foto, label: Foto, type: image }
+              - { name: frase, label: Frase, description: "Frase curta em cor, abaixo do nome do eixo.", type: string }
+              - { name: texto, label: Texto, description: "Até 4 linhas explicando o que o Instituto faz nesse eixo.", type: text }
+              - { name: foto, label: Foto, description: "A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.", type: image }
           - name: educacao
             label: Eixo Educação
             type: object
             fields:
-              - { name: frase, label: Frase, type: string }
-              - { name: texto, label: Texto, type: text }
-              - { name: foto, label: Foto, type: image }
+              - { name: frase, label: Frase, description: "Frase curta em cor, abaixo do nome do eixo.", type: string }
+              - { name: texto, label: Texto, description: "Até 4 linhas explicando o que o Instituto faz nesse eixo.", type: text }
+              - { name: foto, label: Foto, description: "A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.", type: image }
           - name: economia_criativa
             label: Eixo Economia Criativa
             type: object
             fields:
-              - { name: frase, label: Frase, type: string }
-              - { name: texto, label: Texto, type: text }
-              - { name: foto, label: Foto, type: image }
+              - { name: frase, label: Frase, description: "Frase curta em cor, abaixo do nome do eixo.", type: string }
+              - { name: texto, label: Texto, description: "Até 4 linhas explicando o que o Instituto faz nesse eixo.", type: text }
+              - { name: foto, label: Foto, description: "A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.", type: image }
           - name: territorio
             label: Eixo Território
             type: object
             fields:
-              - { name: frase, label: Frase, type: string }
-              - { name: texto, label: Texto, type: text }
-              - { name: foto, label: Foto, type: image }
-          - { name: transversal, label: Texto sobre clima e sustentabilidade, type: text }
+              - { name: frase, label: Frase, description: "Frase curta em cor, abaixo do nome do eixo.", type: string }
+              - { name: texto, label: Texto, description: "Até 4 linhas explicando o que o Instituto faz nesse eixo.", type: text }
+              - { name: foto, label: Foto, description: "A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.", type: image }
+          - name: transversal
+            label: Texto sobre clima e sustentabilidade
+            description: "Aparece no quadro bege abaixo dos quatro eixos."
+            type: text
 
       - name: conexao
-        label: Conexão Mulungu
+        label: "5. Conexão Mulungu"
+        description: "A seção amarela do programa Conexão Mulungu."
         type: object
         fields:
           - { name: titulo, label: Título, type: string }
           - { name: texto, label: Texto, type: text }
-          - { name: itens, label: Itens da lista, type: string, list: true }
-          - { name: botao, label: Texto do botão, type: string }
-          - { name: link, label: Link do botão, type: string }
-          - { name: foto, label: Foto, type: image }
+          - name: itens
+            label: Itens da lista
+            description: "Cada caixa vira uma linha com bolinha. Clique em Adicionar para incluir mais."
+            type: string
+            list: true
+          - { name: botao, label: Texto do botão, description: "Exemplo: Acompanhe as edições", type: string }
+          - name: link
+            label: Link do botão
+            description: "Endereço completo, começando com https://. Pode ser o Instagram, um formulário de inscrição ou o link de uma edição. Deixe em branco para esconder o botão."
+            type: string
+          - { name: foto, label: Foto, description: "Prefira foto em pé (vertical) de uma edição do Conexão.", type: image }
 
       - name: escola
-        label: Empreendimento Criativo Escola
+        label: "6. Empreendimento Criativo Escola"
+        description: "Seção da casa escola, com quintal, loja e espaço de formação."
         type: object
         fields:
-          - { name: selo, label: Texto pequeno acima do título, type: string }
+          - { name: selo, label: Texto pequeno acima do título, description: "Exemplo: Em construção. Quando a casa abrir, troque para Aberto ao público.", type: string }
           - { name: titulo, label: Título, type: string }
-          - { name: paragrafos, label: Parágrafos, type: text, list: true }
-          - { name: etiquetas, label: Etiquetas, type: string, list: true }
-          - { name: foto, label: Foto, type: image }
+          - { name: paragrafos, label: Parágrafos, description: "Cada caixa é um parágrafo. Use Adicionar para criar mais.", type: text, list: true }
+          - { name: etiquetas, label: Etiquetas, description: "As pílulas bege abaixo do texto. Use palavras curtas.", type: string, list: true }
+          - { name: foto, label: Foto, description: "Foto horizontal funciona melhor.", type: image }
 
       - name: destaque
-        label: Faixa de destaque (azul)
+        label: "7. Faixa de destaque (azul)"
+        description: "Use para conquistas, editais aprovados ou parcerias importantes. Deixe o título em branco para esconder a faixa."
         type: object
         fields:
           - { name: titulo, label: Título, type: string }
           - { name: texto, label: Texto, type: text }
 
       - name: equipe
-        label: Equipe
+        label: "8. Equipe"
+        description: "Quem faz o Mulungu. Enquanto não houver foto, aparece um círculo colorido com o símbolo do Instituto."
         type: object
         fields:
           - name: diretora
             label: Diretora Executiva (destaque)
+            description: "Aparece em destaque, com foto maior."
             type: object
             fields:
               - { name: nome, label: Nome, type: string }
               - { name: cargo, label: Cargo, type: string }
-              - { name: texto, label: Apresentação, type: text }
-              - { name: foto, label: Foto, type: image }
+              - { name: texto, label: Apresentação, description: "De 2 a 4 linhas sobre a trajetória e o papel no Instituto. Deixe em branco para mostrar Apresentação em breve.", type: text }
+              - { name: foto, label: Foto, description: "Foto de rosto, quadrada, com boa luz. Ela é recortada em círculo automaticamente.", type: image }
           - name: colegiado
             label: Colegiado Executivo
+            description: "Cada bloco é uma pessoa. Clique em Adicionar para incluir alguém, na lixeira para remover e arraste para mudar a ordem."
             type: object
             list: true
             fields:
               - { name: nome, label: Nome, type: string }
               - { name: cargo, label: Cargo, type: string }
-              - { name: texto, label: Apresentação, type: text }
-              - { name: foto, label: Foto, type: image }
-          - { name: conselho_consultivo, label: Conselho Consultivo, type: string, list: true }
-          - { name: conselho_fiscal, label: Conselho Fiscal, type: string, list: true }
+              - { name: texto, label: Apresentação, description: "Até 3 linhas. Deixe em branco para mostrar Apresentação em breve.", type: text }
+              - { name: foto, label: Foto, description: "Foto de rosto, quadrada. Ela é recortada em círculo automaticamente.", type: image }
+          - name: conselho_consultivo
+            label: Conselho Consultivo
+            description: "Um nome por caixa."
+            type: string
+            list: true
+          - name: conselho_fiscal
+            label: Conselho Fiscal
+            description: "Um nome por caixa."
+            type: string
+            list: true
 
       - name: transparencia
-        label: Transparência
+        label: "9. Transparência"
+        description: "Dados oficiais do Instituto. Mantenha sempre igual aos documentos, porque isso pesa em editais e parcerias."
         type: object
         fields:
           - { name: texto, label: Texto, type: text }
           - name: dados
             label: Dados institucionais
+            description: "Cada bloco vira um cartão. Rótulo é o título pequeno, Informação é o conteúdo."
             type: object
             list: true
             fields:
-              - { name: rotulo, label: Rótulo, type: string }
+              - { name: rotulo, label: Rótulo, description: "Exemplo: CNPJ", type: string }
               - { name: valor, label: Informação, type: string }
 
       - name: contato
-        label: Contato
+        label: "10. Contato"
+        description: "A seção vermelha do final do site. Campos em branco não aparecem."
         type: object
         fields:
           - { name: titulo, label: Título, type: string }
           - { name: texto, label: Texto, type: text }
-          - { name: instagram, label: Instagram (sem @), type: string }
-          - { name: whatsapp, label: WhatsApp com DDD, type: string }
-          - { name: email, label: E-mail, type: string }
+          - { name: instagram, label: Instagram, description: "Só o nome do perfil, sem @ e sem link. Exemplo: instituto.mulungu", type: string }
+          - { name: whatsapp, label: WhatsApp, description: "Com DDD. Exemplo: (75) 99999-9999. O site cria o botão de conversa sozinho.", type: string }
+          - { name: email, label: E-mail, description: "Quando o e-mail @mulungu.org.br estiver pronto, coloque aqui.", type: string }
           - { name: local, label: Cidade, type: string }
