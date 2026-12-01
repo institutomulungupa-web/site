@@ -240,6 +240,10 @@ footer a{text-decoration:none;opacity:.85}
   .canais{margin-top:20px}
   footer .wrap{flex-direction:column}
 }
+.zap-flutuante{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .2s}
+.zap-flutuante:hover{transform:scale(1.08)}
+.zap-flutuante svg{width:32px;height:32px;fill:#fff}
+@media (max-width:600px){.zap-flutuante{width:54px;height:54px;right:14px;bottom:14px}}
 </style>
 </head>
 <body>
@@ -263,7 +267,7 @@ footer a{text-decoration:none;opacity:.85}
 </header>
 
 <main id="inicio">
-{% assign s = site.data.site %}
+{% assign s = site.data.site %}{% assign zap = s.contato.whatsapp | default: "" | remove: " " | remove: "(" | remove: ")" | remove: "-" | remove: "+" | remove: "." %}{% if zap.size > 11 %}{% assign zap = zap | slice: 2, 20 %}{% endif %}
 
 <section class="hero">
   <div class="wrap">
@@ -461,7 +465,7 @@ footer a{text-decoration:none;opacity:.85}
       <p>{{ s.contato.texto }}</p>
       <div class="canais">
         {% if s.contato.instagram != "" %}<a href="https://www.instagram.com/{{ s.contato.instagram }}/" target="_blank" rel="noopener"><b>IG</b>@{{ s.contato.instagram }}</a>{% endif %}
-        {% if s.contato.whatsapp != "" and s.contato.whatsapp %}{% assign zap = s.contato.whatsapp | remove: " " | remove: "(" | remove: ")" | remove: "-" | remove: "+" %}<a href="https://wa.me/55{{ zap }}" target="_blank" rel="noopener"><b>WA</b>{{ s.contato.whatsapp }}</a>{% endif %}
+        {% if zap != "" %}<a href="https://wa.me/55{{ zap }}" target="_blank" rel="noopener"><b>WA</b>{{ s.contato.whatsapp }}</a>{% endif %}
         {% if s.contato.email != "" and s.contato.email %}<a href="mailto:{{ s.contato.email }}"><b>@</b>{{ s.contato.email }}</a>{% else %}<span><b>@</b>E-mail institucional em breve</span>{% endif %}
         <span><b>📍</b>{{ s.contato.local }}</span>
       </div>
@@ -479,6 +483,7 @@ footer a{text-decoration:none;opacity:.85}
 </main>
 
 
+{% if zap != "" %}<a class="zap-flutuante" href="https://wa.me/55{{ zap }}" target="_blank" rel="noopener" aria-label="Fale com o Instituto Mulungu pelo WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.6 10.9-10.6s10.9 4.8 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>{% endif %}
 <script>
 const btn=document.querySelector('.menu-btn'),nav=document.getElementById('menu');
 btn.addEventListener('click',()=>{const a=nav.classList.toggle('aberto');btn.setAttribute('aria-expanded',a)});
