@@ -2,8 +2,6 @@ backend:
   name: github
   repo: institutomulungupa-web/site
   branch: main
-  base_url: https://api.netlify.com
-  site_domain: luminous-licorice-8dd46a.netlify.app
   commit_messages:
     update: 'Painel: atualização do conteúdo do site'
     uploadMedia: 'Painel: nova imagem {{path}}'

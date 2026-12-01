@@ -8,10 +8,72 @@
 <link rel="icon" type="image/png" href="/img/simbolo-m.png">
 </head>
 <body>
-<script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
-<script src="https://unpkg.com/liquidjs@10/dist/liquid.browser.min.js"></script>
+<style>
+body{margin:0}
+#porta{min-height:100vh;display:grid;place-items:center;background:#FFF7EA;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#2B1A12;padding:24px}
+#porta .caixa{max-width:460px;width:100%;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 10px 40px rgba(43,26,18,.12);text-align:center}
+#porta img{width:220px;margin:0 auto 18px;display:block}
+#porta h1{font-size:20px;margin:0 0 8px}
+#porta p{font-size:14px;line-height:1.55;color:#5E4638;margin:0 0 18px}
+#porta input{width:100%;padding:13px 14px;border:1.5px solid #e2cdb3;border-radius:10px;font-size:15px;box-sizing:border-box}
+#porta input:focus{outline:none;border-color:#E35000}
+#porta button{margin-top:14px;width:100%;padding:13px;border:0;border-radius:999px;background:#AC2B00;color:#FFECCC;font-weight:700;font-size:15px;cursor:pointer;letter-spacing:.04em}
+#porta .erro{color:#AC2B00;font-size:13px;margin-top:12px;min-height:18px}
+#porta small{display:block;margin-top:16px;font-size:12px;color:#8a7262}
+</style>
+<div id="porta" style="display:none">
+  <form class="caixa" onsubmit="return entrar(event)">
+    <img src="/img/logo-horizontal.png" alt="Instituto Mulungu">
+    <h1>Painel do site</h1>
+    <p>Cole aqui a chave de acesso do Instituto. Você só precisa fazer isso uma vez neste computador, depois o painel abre direto.</p>
+    <input id="chave" type="password" autocomplete="off" placeholder="Chave de acesso (começa com github_pat_)">
+    <button type="submit">Entrar no painel</button>
+    <div class="erro" id="erro"></div>
+    <small>Esqueceu a chave? Fale com a equipe de comunicação do Instituto.</small>
+  </form>
+</div>
 <script>
-(function () {
+var REPO = 'institutomulungupa-web/site';
+window.CMS_MANUAL_INIT = true;
+function vigiaLogin() {
+  // Se o painel pedir login (chave inválida ou "Sair"), volta para a tela da chave.
+  new MutationObserver(function () {
+    var b = Array.prototype.find.call(document.querySelectorAll('button'), function (x) { return /GitHub/i.test(x.textContent); });
+    if (b) { localStorage.removeItem('decap-cms-user'); location.reload(); }
+  }).observe(document.body, { childList: true, subtree: true });
+}
+function carregaPainel() {
+  document.getElementById('porta').style.display = 'none';
+  ['https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js','https://unpkg.com/liquidjs@10/dist/liquid.browser.min.js']
+    .reduce(function (p, src) { return p.then(function () { return new Promise(function (ok, falha) {
+      var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = falha; document.body.appendChild(sc);
+    }); }); }, Promise.resolve())
+    .then(function () { window.iniciaPreview(); vigiaLogin(); });
+}
+function entrar(ev) {
+  ev.preventDefault();
+  var t = document.getElementById('chave').value.trim(), erro = document.getElementById('erro');
+  if (!t) { erro.textContent = 'Cole a chave no campo acima.'; return false; }
+  erro.textContent = 'Conferindo...';
+  var h = { Authorization: 'token ' + t };
+  Promise.all([fetch('https://api.github.com/user', { headers: h }), fetch('https://api.github.com/repos/' + REPO, { headers: h })])
+    .then(function (r) {
+      if (!r[0].ok || !r[1].ok) throw 0;
+      return Promise.all([r[0].json(), r[1].json()]);
+    })
+    .then(function (d) {
+      if (!d[1].permissions || !d[1].permissions.push) throw 0;
+      localStorage.setItem('decap-cms-user', JSON.stringify({ backendName: 'github', token: t, login: d[0].login, name: d[0].name || 'Instituto Mulungu', avatar_url: d[0].avatar_url }));
+      erro.textContent = ''; carregaPainel();
+    })
+    .catch(function () { erro.textContent = 'Essa chave não funcionou. Confira se copiou ela inteira.'; });
+  return false;
+}
+var salvo = null; try { salvo = JSON.parse(localStorage.getItem('decap-cms-user')); } catch (e) {}
+if (salvo && salvo.token) carregaPainel(); else document.getElementById('porta').style.display = 'grid';
+</script>
+<script>
+window.iniciaPreview = function () {
   // O site é o mesmo modelo (index.html) usado pelo GitHub Pages.
   // Aqui ele é desenhado ao vivo, com os dados que estão sendo editados.
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -67,7 +129,8 @@
   });
 
   CMS.registerPreviewTemplate('site', Preview);
-})();
+  CMS.init();
+};
 </script>
 </body>
 </html>
