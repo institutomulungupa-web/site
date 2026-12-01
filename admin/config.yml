@@ -39,8 +39,16 @@ collections:
         widget: text
       - name: texto
         label: Texto de apresentação
-        hint: Duas ou três linhas explicando quem é o Instituto. Fica logo abaixo da frase principal.
-        widget: text
+        hint: Duas ou três linhas explicando quem é o Instituto. Fica logo abaixo da frase principal. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+        widget: markdown
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+        minimal: true
       - name: foto
         label: Foto do topo
         hint: Para trocar, clique em Escolha uma imagem diferente. Prefira foto em pé (vertical), com gente e boa luz. Envie fotos de até 1 MB para o site carregar rápido.
@@ -64,19 +72,35 @@ collections:
         choose_url: false
       - name: paragrafos
         label: Parágrafos
-        hint: Cada caixa é um parágrafo. Use o botão Adicionar para criar um novo, o X para apagar e arraste pelos tracinhos (=) para mudar a ordem.
+        hint: Cada caixa é um parágrafo. Use o botão Adicionar para criar um novo, o X para apagar e arraste pelos tracinhos (=) para mudar a ordem. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
         widget: list
         field:
           name: item
           label: Parágrafo
-          widget: text
+          widget: markdown
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+          minimal: true
         collapsed: false
         label_singular: parágrafo
       - name: citacao
         label: Frase em destaque
-        hint: Aparece num quadro com borda laranja. Deixe em branco se não quiser o quadro.
-        widget: text
+        hint: Aparece num quadro com borda laranja. Deixe em branco se não quiser o quadro. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+        widget: markdown
         required: false
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+        minimal: true
       collapsed: false
     - name: numeros
       label: 3. Números do Instituto
@@ -102,8 +126,16 @@ collections:
       fields:
       - name: introducao
         label: Texto de introdução
-        hint: Aparece logo abaixo do título Como atuamos.
-        widget: text
+        hint: Aparece logo abaixo do título Como atuamos. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+        widget: markdown
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+        minimal: true
       - name: ancestralidade
         label: Eixo Ancestralidade
         widget: object
@@ -114,8 +146,16 @@ collections:
           widget: string
         - name: texto
           label: Texto
-          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo.
-          widget: text
+          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+          widget: markdown
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+          minimal: true
         - name: foto
           label: Foto
           hint: A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.
@@ -132,8 +172,16 @@ collections:
           widget: string
         - name: texto
           label: Texto
-          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo.
-          widget: text
+          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+          widget: markdown
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+          minimal: true
         - name: foto
           label: Foto
           hint: A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.
@@ -150,8 +198,16 @@ collections:
           widget: string
         - name: texto
           label: Texto
-          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo.
-          widget: text
+          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+          widget: markdown
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+          minimal: true
         - name: foto
           label: Foto
           hint: A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.
@@ -168,8 +224,16 @@ collections:
           widget: string
         - name: texto
           label: Texto
-          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo.
-          widget: text
+          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+          widget: markdown
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+          minimal: true
         - name: foto
           label: Foto
           hint: A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.
@@ -178,8 +242,16 @@ collections:
         collapsed: false
       - name: transversal
         label: Texto sobre clima e sustentabilidade
-        hint: Aparece no quadro bege abaixo dos quatro eixos.
-        widget: text
+        hint: Aparece no quadro bege abaixo dos quatro eixos. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+        widget: markdown
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+        minimal: true
       collapsed: false
     - name: conexao
       label: 5. Conexão Mulungu
@@ -192,8 +264,17 @@ collections:
         required: false
       - name: texto
         label: Texto
-        widget: text
+        widget: markdown
         required: false
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+        minimal: true
+        hint: Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
       - name: itens
         label: Itens da lista
         hint: Cada caixa vira uma linha com bolinha. Clique em Adicionar para incluir mais.
@@ -237,12 +318,20 @@ collections:
         required: false
       - name: paragrafos
         label: Parágrafos
-        hint: Cada caixa é um parágrafo. Use Adicionar para criar mais.
+        hint: Cada caixa é um parágrafo. Use Adicionar para criar mais. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
         widget: list
         field:
           name: item
           label: Parágrafo
-          widget: text
+          widget: markdown
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+          minimal: true
         collapsed: false
         label_singular: parágrafo
       - name: etiquetas
@@ -273,8 +362,17 @@ collections:
         required: false
       - name: texto
         label: Texto
-        widget: text
+        widget: markdown
         required: false
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+        minimal: true
+        hint: Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
       collapsed: false
     - name: equipe
       label: 8. Equipe
@@ -294,9 +392,17 @@ collections:
           widget: string
         - name: texto
           label: Apresentação
-          hint: De 2 a 4 linhas sobre a trajetória e o papel no Instituto. Deixe em branco para mostrar Apresentação em breve.
-          widget: text
+          hint: De 2 a 4 linhas sobre a trajetória e o papel no Instituto. Deixe em branco para mostrar Apresentação em breve. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+          widget: markdown
           required: false
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+          minimal: true
         - name: foto
           label: Foto
           hint: Foto de rosto, quadrada, com boa luz. Ela é recortada em círculo automaticamente.
@@ -317,9 +423,17 @@ collections:
           widget: string
         - name: texto
           label: Apresentação
-          hint: Até 3 linhas. Deixe em branco para mostrar Apresentação em breve.
-          widget: text
+          hint: Até 3 linhas. Deixe em branco para mostrar Apresentação em breve. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+          widget: markdown
           required: false
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+          minimal: true
         - name: foto
           label: Foto
           hint: Foto de rosto, quadrada. Ela é recortada em círculo automaticamente.
@@ -358,7 +472,16 @@ collections:
       fields:
       - name: texto
         label: Texto
-        widget: text
+        widget: markdown
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+        minimal: true
+        hint: Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
       - name: dados
         label: Dados institucionais
         hint: Cada bloco vira um cartão. Rótulo é o título pequeno, Informação é o conteúdo.
@@ -387,8 +510,17 @@ collections:
         required: false
       - name: texto
         label: Texto
-        widget: text
+        widget: markdown
         required: false
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+        minimal: true
+        hint: Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
       - name: instagram
         label: Instagram
         hint: 'Só o nome do perfil, sem @ e sem link. Exemplo: instituto.mulungu'
@@ -408,3 +540,31 @@ collections:
         label: Cidade
         widget: string
       collapsed: false
+    - name: aparencia
+      label: 11. Aparência (fontes e letras)
+      hint: Muda o visual de todos os textos do site de uma vez. Use com cuidado e confira na pré-visualização ao lado. Com os campos de fonte vazios, o site usa as fontes padrão.
+      widget: object
+      collapsed: true
+      fields:
+      - name: titulos_maiusculas
+        label: Títulos em letras maiúsculas
+        hint: 'Ligado: todos os títulos aparecem em CAIXA ALTA, como na identidade do Instituto. Desligado: os títulos aparecem exatamente como foram digitados.'
+        widget: boolean
+        default: true
+        required: false
+      - name: fonte_titulos
+        label: Fonte dos títulos
+        hint: Envie o arquivo da fonte (.ttf, .otf, .woff ou .woff2). Ela passa a valer para todos os títulos e números grandes. Use só fontes com licença para uso em site (as do Google Fonts são livres). Para voltar à fonte padrão, clique em Remover.
+        widget: file
+        required: false
+        media_folder: /fonts
+        public_folder: /fonts
+        choose_url: false
+      - name: fonte_textos
+        label: Fonte dos textos
+        hint: Envie o arquivo da fonte (.ttf, .otf, .woff ou .woff2). Ela passa a valer para os parágrafos, botões e menus. Prefira uma fonte simples e fácil de ler. Para voltar à fonte padrão, clique em Remover.
+        widget: file
+        required: false
+        media_folder: /fonts
+        public_folder: /fonts
+        choose_url: false

@@ -271,14 +271,22 @@ footer a{text-decoration:none;opacity:.85}
 </header>
 
 <main id="inicio">
-{% assign s = site.data.site %}{% assign zap = s.contato.whatsapp | default: "" | remove: " " | remove: "(" | remove: ")" | remove: "-" | remove: "+" | remove: "." %}{% if zap.size > 11 %}{% assign zap = zap | slice: 2, 20 %}{% endif %}
+{% assign s = site.data.site %}{% assign zap = s.contato.whatsapp | default: "" | remove: " " | remove: "(" | remove: ")" | remove: "-" | remove: "+" | remove: "." %}{% if zap.size > 11 %}{% assign zap = zap | slice: 2, 20 %}{% endif %}{% assign ap = s.aparencia %}<style>
+{% if ap.fonte_titulos and ap.fonte_titulos != "" %}@font-face{font-family:"Mulungu Titulos";src:url("{{ ap.fonte_titulos }}");font-weight:100 900;font-display:swap}
+:root{--display:"Mulungu Titulos",Oswald,Impact,sans-serif}{% endif %}
+{% if ap.fonte_textos and ap.fonte_textos != "" %}@font-face{font-family:"Mulungu Textos";src:url("{{ ap.fonte_textos }}");font-weight:100 900;font-display:swap}
+:root{--texto:"Mulungu Textos",Manrope,system-ui,sans-serif}{% endif %}
+{% if ap.titulos_maiusculas == false %}h1,h2,h3,.citacao,.destaque strong,.conselhos h4{text-transform:none}{% endif %}
+.lead a,.sobre p a,.eixo p a,.citacao a,.conexao p a,.programa p a,.destaque a,.pessoa p a,.diretora p a,.transparencia p a,.contato p a,main p a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+</style>
+
 
 <section class="hero">
   <div class="wrap">
     <div>
       <span class="kicker">{{ s.abertura.localizacao }}</span>
       <h1>{{ s.abertura.titulo }}</h1>
-      <p class="lead">{{ s.abertura.texto }}</p>
+      <p class="lead">{{ s.abertura.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       <div class="acoes">
         <a class="btn btn-cheio" href="#quem-somos">Conheça o Instituto</a>
         <a class="btn btn-linha" href="#contato">Seja parceiro</a>
@@ -300,9 +308,9 @@ footer a{text-decoration:none;opacity:.85}
       {% if s.quem_somos.foto != "" %}<img src="{{ s.quem_somos.foto }}" alt="Território do Instituto Mulungu">{% endif %}
     </div>
     <div>
-      {% for p in s.quem_somos.paragrafos %}<p>{{ p }}</p>
+      {% for p in s.quem_somos.paragrafos %}<p>{{ p | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       {% endfor %}
-      {% if s.quem_somos.citacao != "" %}<div class="citacao">{{ s.quem_somos.citacao }}</div>{% endif %}
+      {% if s.quem_somos.citacao != "" %}<div class="citacao">{{ s.quem_somos.citacao | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>{% endif %}
     </div>
   </div>
 </section>
@@ -319,7 +327,7 @@ footer a{text-decoration:none;opacity:.85}
     <header class="sec">
       <span class="kicker">Quatro eixos, uma mesma raiz</span>
       <h2>Como atuamos</h2>
-      <p>{{ s.eixos.introducao }}</p>
+      <p>{{ s.eixos.introducao | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
     </header>
     <div class="grade-eixos">
       {% assign e = s.eixos.ancestralidade %}
@@ -329,7 +337,7 @@ footer a{text-decoration:none;opacity:.85}
           <span class="kicker">Eixo 01</span>
           <h3>Ancestralidade</h3>
           <p class="tag">{{ e.frase }}</p>
-          <p>{{ e.texto }}</p>
+          <p>{{ e.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
           <div class="paleta" aria-hidden="true"><i style="background:var(--malva)"></i><i style="background:var(--mostarda)"></i><i style="background:var(--laranja)"></i><i style="background:var(--terracota)"></i><i style="background:var(--creme)"></i></div>
         </div>
       </article>
@@ -340,7 +348,7 @@ footer a{text-decoration:none;opacity:.85}
           <span class="kicker">Eixo 02</span>
           <h3>Educação</h3>
           <p class="tag">{{ e.frase }}</p>
-          <p>{{ e.texto }}</p>
+          <p>{{ e.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
           <div class="paleta" aria-hidden="true"><i style="background:var(--azul)"></i><i style="background:var(--mostarda)"></i><i style="background:var(--laranja)"></i><i style="background:var(--terracota)"></i><i style="background:var(--creme)"></i></div>
         </div>
       </article>
@@ -351,7 +359,7 @@ footer a{text-decoration:none;opacity:.85}
           <span class="kicker">Eixo 03</span>
           <h3>Economia Criativa</h3>
           <p class="tag">{{ e.frase }}</p>
-          <p>{{ e.texto }}</p>
+          <p>{{ e.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
           <div class="paleta" aria-hidden="true"><i style="background:var(--azul)"></i><i style="background:var(--verde)"></i><i style="background:var(--oliva)"></i><i style="background:var(--rosa)"></i><i style="background:var(--laranja)"></i><i style="background:var(--mostarda)"></i><i style="background:var(--creme)"></i></div>
         </div>
       </article>
@@ -362,14 +370,14 @@ footer a{text-decoration:none;opacity:.85}
           <span class="kicker">Eixo 04</span>
           <h3>Território</h3>
           <p class="tag">{{ e.frase }}</p>
-          <p>{{ e.texto }}</p>
+          <p>{{ e.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
           <div class="paleta" aria-hidden="true"><i style="background:var(--malva)"></i><i style="background:var(--azul)"></i><i style="background:var(--mostarda)"></i><i style="background:var(--terracota)"></i><i style="background:var(--verde)"></i><i style="background:var(--oliva)"></i><i style="background:var(--creme)"></i></div>
         </div>
       </article>
     </div>
     <div class="transversal">
       <span class="marca m-simbolo" aria-hidden="true"></span>
-      <p><strong>Clima e sustentabilidade atravessam tudo.</strong> {{ s.eixos.transversal }}</p>
+      <p><strong>Clima e sustentabilidade atravessam tudo.</strong> {{ s.eixos.transversal | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
     </div>
   </div>
 </section>
@@ -380,7 +388,7 @@ footer a{text-decoration:none;opacity:.85}
       <span class="marca m-conexao" role="img" aria-label="Conexão Mulungu"></span>
       <span class="kicker">Nosso primeiro programa</span>
       <h2 style="margin:14px 0 18px;color:var(--terracota)">{{ s.conexao.titulo }}</h2>
-      <p>{{ s.conexao.texto }}</p>
+      <p>{{ s.conexao.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       <ul>
         {% for i in s.conexao.itens %}<li>{{ i }}</li>
         {% endfor %}
@@ -397,7 +405,7 @@ footer a{text-decoration:none;opacity:.85}
     <div>
       <span class="kicker">{{ s.escola.selo }}</span>
       <h2>{{ s.escola.titulo }}</h2>
-      {% for p in s.escola.paragrafos %}<p>{{ p }}</p>
+      {% for p in s.escola.paragrafos %}<p>{{ p | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       {% endfor %}
       <div class="selos">{% for t in s.escola.etiquetas %}<span>{{ t }}</span>{% endfor %}</div>
     </div>
@@ -407,7 +415,7 @@ footer a{text-decoration:none;opacity:.85}
 {% if s.destaque.titulo != "" %}
 <section class="destaque">
   <div class="wrap">
-    <p><strong>{{ s.destaque.titulo }}</strong>{{ s.destaque.texto }}</p>
+    <p><strong>{{ s.destaque.titulo }}</strong>{{ s.destaque.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
   </div>
 </section>
 {% endif %}
@@ -423,14 +431,14 @@ footer a{text-decoration:none;opacity:.85}
       <div>
         <h3>{{ d.nome }}</h3>
         <p class="cargo">{{ d.cargo }}</p>
-        {% if d.texto != "" and d.texto %}<p>{{ d.texto }}</p>{% else %}<p class="em-breve">Apresentação em breve.</p>{% endif %}
+        {% if d.texto != "" and d.texto %}<p>{{ d.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% else %}<p class="em-breve">Apresentação em breve.</p>{% endif %}
       </div>
     </article>
 
     <div class="grade-equipe">
       {% assign cores = "var(--azul)|var(--rosa)|var(--terracota)|var(--verde)|var(--malva)|var(--mostarda)|var(--oliva)|var(--laranja)" | split: "|" %}
       {% for p in s.equipe.colegiado %}{% assign i = forloop.index0 | modulo: 8 %}
-      <article class="pessoa"><div class="foto-pessoa" style="--cor:{{ cores[i] }}">{% if p.foto != "" and p.foto %}<img src="{{ p.foto }}" alt="{{ p.nome }}">{% else %}<span class="marca m-simbolo" aria-hidden="true"></span>{% endif %}</div><h4>{{ p.nome }}</h4><p class="cargo">{{ p.cargo }}</p>{% if p.texto != "" and p.texto %}<p>{{ p.texto }}</p>{% else %}<p class="em-breve">Apresentação em breve.</p>{% endif %}</article>
+      <article class="pessoa"><div class="foto-pessoa" style="--cor:{{ cores[i] }}">{% if p.foto != "" and p.foto %}<img src="{{ p.foto }}" alt="{{ p.nome }}">{% else %}<span class="marca m-simbolo" aria-hidden="true"></span>{% endif %}</div><h4>{{ p.nome }}</h4><p class="cargo">{{ p.cargo }}</p>{% if p.texto != "" and p.texto %}<p>{{ p.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% else %}<p class="em-breve">Apresentação em breve.</p>{% endif %}</article>
       {% endfor %}
     </div>
 
@@ -452,7 +460,7 @@ footer a{text-decoration:none;opacity:.85}
     <div>
       <span class="kicker">Transparência</span>
       <h2>Dados institucionais</h2>
-      <p>{{ s.transparencia.texto }}</p>
+      <p>{{ s.transparencia.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
     </div>
     <div class="dados">
       {% for x in s.transparencia.dados %}<div><small>{{ x.rotulo }}</small>{{ x.valor }}</div>
@@ -466,7 +474,7 @@ footer a{text-decoration:none;opacity:.85}
     <div>
       <span class="kicker">Vamos construir juntos</span>
       <h2>{{ s.contato.titulo }}</h2>
-      <p>{{ s.contato.texto }}</p>
+      <p>{{ s.contato.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       <div class="canais">
         {% if s.contato.instagram != "" %}<a href="https://www.instagram.com/{{ s.contato.instagram }}/" target="_blank" rel="noopener"><b>IG</b>@{{ s.contato.instagram }}</a>{% endif %}
         {% if zap != "" %}<a href="https://wa.me/55{{ zap }}" target="_blank" rel="noopener"><b>WA</b>{{ s.contato.whatsapp }}</a>{% endif %}

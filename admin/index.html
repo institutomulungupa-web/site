@@ -44,7 +44,7 @@ function vigiaLogin() {
 }
 function carregaPainel() {
   document.getElementById('porta').style.display = 'none';
-  ['https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js','https://unpkg.com/liquidjs@10/dist/liquid.browser.min.js']
+  ['https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js','https://unpkg.com/liquidjs@10/dist/liquid.browser.min.js','https://unpkg.com/marked@12/marked.min.js']
     .reduce(function (p, src) { return p.then(function () { return new Promise(function (ok, falha) {
       var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = falha; document.body.appendChild(sc);
     }); }); }, Promise.resolve())
@@ -80,6 +80,7 @@ window.iniciaPreview = function () {
   var origem = local ? '/index.html'
     : 'https://raw.githubusercontent.com/institutomulungupa-web/site/main/index.html';
   var engine = new liquidjs.Liquid();
+  engine.registerFilter('markdownify', function (v) { return v ? marked.parse(String(v)) : ''; });
   var modelo = null, estilo = '', erro = null, avisar = [];
 
   fetch(origem + (local ? '' : '?v=' + Date.now()))
@@ -100,7 +101,7 @@ window.iniciaPreview = function () {
 
   function trocaImagens(v, getAsset) {
     if (typeof v === 'string') {
-      if (/^\/?img\//.test(v)) { try { return String(getAsset(v)); } catch (e) { return v; } }
+      if (/^\/?(img|fonts)\//.test(v)) { try { return String(getAsset(v)); } catch (e) { return v; } }
       return v;
     }
     if (Array.isArray(v)) return v.map(function (x) { return trocaImagens(x, getAsset); });

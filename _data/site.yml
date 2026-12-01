@@ -128,3 +128,8 @@ contato:
   email: institutomulungu.pa@gmail.com
   whatsapp: (75) 99284-8438
   local: Paulo Afonso, Bahia
+
+aparencia:
+  titulos_maiusculas: true
+  fonte_titulos: ""
+  fonte_textos: ""
