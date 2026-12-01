@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel do site · Instituto Mulungu</title>
+<link rel="icon" type="image/png" href="/img/simbolo-m.png">
+</head>
+<body>
+<script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
+<script src="https://unpkg.com/liquidjs@10/dist/liquid.browser.min.js"></script>
+<script>
+(function () {
+  // O site é o mesmo modelo (index.html) usado pelo GitHub Pages.
+  // Aqui ele é desenhado ao vivo, com os dados que estão sendo editados.
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var origem = local ? '/index.html'
+    : 'https://raw.githubusercontent.com/institutomulungupa-web/site/main/index.html';
+  var engine = new liquidjs.Liquid();
+  var modelo = null, estilo = '', erro = null, avisar = [];
+
+  fetch(origem + (local ? '' : '?v=' + Date.now()))
+    .then(function (r) { return r.text(); })
+    .then(function (src) {
+      src = src.replace(/^---[\s\S]*?---\s*/, '');
+      var head = (src.match(/<head>([\s\S]*?)<\/head>/) || [, ''])[1];
+      var body = (src.match(/<body[^>]*>([\s\S]*?)<\/body>/) || [, ''])[1];
+      body = body.replace(/<script[\s\S]*?<\/script>/g, '');
+      estilo = (head.match(/<link[^>]+fonts\.googleapis[^>]*>/g) || []).join('')
+        + (head.match(/<style>[\s\S]*?<\/style>/g) || []).join('');
+      var corrige = function (t) { return t.replace(/(url\(|src="|href=")img\//g, '$1/img/'); };
+      estilo = corrige(estilo).replace('html{scroll-behavior:smooth}', '');
+      modelo = engine.parse(corrige(body));
+      avisar.forEach(function (f) { f(); });
+    })
+    .catch(function (e) { erro = e; avisar.forEach(function (f) { f(); }); });
+
+  function trocaImagens(v, getAsset) {
+    if (typeof v === 'string') {
+      if (/^\/?img\//.test(v)) { try { return String(getAsset(v)); } catch (e) { return v; } }
+      return v;
+    }
+    if (Array.isArray(v)) return v.map(function (x) { return trocaImagens(x, getAsset); });
+    if (v && typeof v === 'object') {
+      var o = {}; Object.keys(v).forEach(function (k) { o[k] = trocaImagens(v[k], getAsset); }); return o;
+    }
+    return v;
+  }
+
+  var Preview = createClass({
+    componentDidMount: function () {
+      var self = this; if (!modelo && !erro) avisar.push(function () { self.forceUpdate(); });
+    },
+    render: function () {
+      if (erro) return h('p', { style: { padding: '24px', fontFamily: 'sans-serif' } },
+        'Não foi possível carregar a pré-visualização agora. A edição continua funcionando normalmente.');
+      if (!modelo) return h('p', { style: { padding: '24px', fontFamily: 'sans-serif' } }, 'Carregando a pré-visualização...');
+      var dados = this.props.entry.getIn(['data']);
+      dados = dados && dados.toJS ? dados.toJS() : {};
+      dados = trocaImagens(dados, this.props.getAsset);
+      var html;
+      try { html = engine.renderSync(modelo, { site: { data: { site: dados } } }); }
+      catch (e) { html = '<p style="padding:24px">Pré-visualização indisponível para este conteúdo.</p>'; }
+      return h('div', { dangerouslySetInnerHTML: { __html: estilo + html } });
+    }
+  });
+
+  CMS.registerPreviewTemplate('site', Preview);
+})();
+</script>
+</body>
+</html>

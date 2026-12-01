@@ -1,0 +1,397 @@
+backend:
+  name: github
+  repo: institutomulungupa-web/site
+  branch: main
+  base_url: https://api.netlify.com
+  site_domain: luminous-licorice-8dd46a.netlify.app
+  commit_messages:
+    update: 'Painel: atualização do conteúdo do site'
+    uploadMedia: 'Painel: nova imagem {{path}}'
+    deleteMedia: 'Painel: imagem removida {{path}}'
+locale: pt
+site_url: https://www.mulungu.org.br
+display_url: https://www.mulungu.org.br
+logo_url: https://www.mulungu.org.br/img/logo-vertical.png
+media_folder: img
+public_folder: /img
+collections:
+- name: conteudo
+  label: Site do Instituto
+  description: Aqui você edita os textos, as fotos e a equipe do site. À esquerda ficam os campos, à direita o site aparece ao vivo, mudando enquanto você digita. Quando estiver tudo certo, clique em Publicar e depois em Publicar agora. Em 1 a 2 minutos a mudança aparece em www.mulungu.org.br.
+  editor:
+    preview: true
+  files:
+  - name: site
+    label: Conteúdo do site
+    file: _data/site.yml
+    format: yaml
+    fields:
+    - name: abertura
+      label: 1. Abertura (topo do site)
+      hint: É a primeira coisa que as pessoas veem ao entrar no site. Use frases curtas e fortes.
+      widget: object
+      fields:
+      - name: localizacao
+        label: Texto pequeno acima do título
+        hint: 'Aparece em letras pequenas e espaçadas. Exemplo: Paulo Afonso, Bahia · Semiárido'
+        widget: string
+      - name: titulo
+        label: Frase principal
+        hint: A frase grande do topo. O ideal é ter até 12 palavras.
+        widget: text
+      - name: texto
+        label: Texto de apresentação
+        hint: Duas ou três linhas explicando quem é o Instituto. Fica logo abaixo da frase principal.
+        widget: text
+      - name: foto
+        label: Foto do topo
+        hint: Clique na foto para trocar. Prefira foto em pé (vertical), com gente e boa luz. Envie fotos de até 1 MB para o site carregar rápido.
+        widget: image
+        choose_url: false
+      collapsed: false
+    - name: quem_somos
+      label: 2. Quem somos
+      hint: Seção que conta a história do Instituto e a origem do nome Mulungu.
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+        required: false
+      - name: foto
+        label: Foto
+        hint: Foto horizontal (deitada) funciona melhor aqui.
+        widget: image
+        required: false
+        choose_url: false
+      - name: paragrafos
+        label: Parágrafos
+        hint: Cada caixa é um parágrafo. Use o botão Adicionar para criar um novo, a lixeira para apagar e arraste pelos pontinhos para mudar a ordem.
+        widget: list
+        field:
+          name: item
+          label: Parágrafos
+          widget: text
+      - name: citacao
+        label: Frase em destaque
+        hint: Aparece num quadro com borda laranja. Deixe em branco se não quiser o quadro.
+        widget: text
+        required: false
+      collapsed: false
+    - name: numeros
+      label: 3. Números do Instituto
+      hint: A faixa vermelha com números grandes. Para incluir mais um, clique em Adicionar. Use no máximo 4 para ficar equilibrado.
+      widget: list
+      fields:
+      - name: valor
+        label: Número
+        hint: 'Só o número. Exemplo: 120'
+        widget: string
+      - name: legenda
+        label: Legenda
+        hint: 'O que o número significa. Exemplo: artesãs atendidas'
+        widget: string
+      label_singular: item
+      add_to_top: false
+      summary: '{{fields.valor}}'
+    - name: eixos
+      label: 4. Eixos de atuação
+      hint: Os quatro cartões coloridos. As cores e os símbolos de cada eixo são fixos, pela identidade visual. Aqui você muda só os textos e as fotos.
+      widget: object
+      fields:
+      - name: introducao
+        label: Texto de introdução
+        hint: Aparece logo abaixo do título Como atuamos.
+        widget: text
+      - name: ancestralidade
+        label: Eixo Ancestralidade
+        widget: object
+        fields:
+        - name: frase
+          label: Frase
+          hint: Frase curta em cor, abaixo do nome do eixo.
+          widget: string
+        - name: texto
+          label: Texto
+          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo.
+          widget: text
+        - name: foto
+          label: Foto
+          hint: A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.
+          widget: image
+          choose_url: false
+        collapsed: false
+      - name: educacao
+        label: Eixo Educação
+        widget: object
+        fields:
+        - name: frase
+          label: Frase
+          hint: Frase curta em cor, abaixo do nome do eixo.
+          widget: string
+        - name: texto
+          label: Texto
+          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo.
+          widget: text
+        - name: foto
+          label: Foto
+          hint: A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.
+          widget: image
+          choose_url: false
+        collapsed: false
+      - name: economia_criativa
+        label: Eixo Economia Criativa
+        widget: object
+        fields:
+        - name: frase
+          label: Frase
+          hint: Frase curta em cor, abaixo do nome do eixo.
+          widget: string
+        - name: texto
+          label: Texto
+          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo.
+          widget: text
+        - name: foto
+          label: Foto
+          hint: A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.
+          widget: image
+          choose_url: false
+        collapsed: false
+      - name: territorio
+        label: Eixo Território
+        widget: object
+        fields:
+        - name: frase
+          label: Frase
+          hint: Frase curta em cor, abaixo do nome do eixo.
+          widget: string
+        - name: texto
+          label: Texto
+          hint: Até 4 linhas explicando o que o Instituto faz nesse eixo.
+          widget: text
+        - name: foto
+          label: Foto
+          hint: A foto aparece em tons da cor do eixo automaticamente. Prefira horizontal.
+          widget: image
+          choose_url: false
+        collapsed: false
+      - name: transversal
+        label: Texto sobre clima e sustentabilidade
+        hint: Aparece no quadro bege abaixo dos quatro eixos.
+        widget: text
+      collapsed: false
+    - name: conexao
+      label: 5. Conexão Mulungu
+      hint: A seção amarela do programa Conexão Mulungu.
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+        required: false
+      - name: texto
+        label: Texto
+        widget: text
+        required: false
+      - name: itens
+        label: Itens da lista
+        hint: Cada caixa vira uma linha com bolinha. Clique em Adicionar para incluir mais.
+        widget: list
+        field:
+          name: item
+          label: Itens da lista
+          widget: string
+      - name: botao
+        label: Texto do botão
+        hint: 'Exemplo: Acompanhe as edições'
+        widget: string
+        required: false
+      - name: link
+        label: Link do botão
+        hint: Endereço completo, começando com https://. Pode ser o Instagram, um formulário de inscrição ou o link de uma edição. Deixe em branco para esconder o botão.
+        widget: string
+        required: false
+      - name: foto
+        label: Foto
+        hint: Prefira foto em pé (vertical) de uma edição do Conexão.
+        widget: image
+        required: false
+        choose_url: false
+      collapsed: false
+    - name: escola
+      label: 6. Empreendimento Criativo Escola
+      hint: Seção da casa escola, com quintal, loja e espaço de formação.
+      widget: object
+      fields:
+      - name: selo
+        label: Texto pequeno acima do título
+        hint: 'Exemplo: Em construção. Quando a casa abrir, troque para Aberto ao público.'
+        widget: string
+        required: false
+      - name: titulo
+        label: Título
+        widget: string
+        required: false
+      - name: paragrafos
+        label: Parágrafos
+        hint: Cada caixa é um parágrafo. Use Adicionar para criar mais.
+        widget: list
+        field:
+          name: item
+          label: Parágrafos
+          widget: text
+      - name: etiquetas
+        label: Etiquetas
+        hint: As pílulas bege abaixo do texto. Use palavras curtas.
+        widget: list
+        field:
+          name: item
+          label: Etiquetas
+          widget: string
+      - name: foto
+        label: Foto
+        hint: Foto horizontal funciona melhor.
+        widget: image
+        required: false
+        choose_url: false
+      collapsed: false
+    - name: destaque
+      label: 7. Faixa de destaque (azul)
+      hint: Use para conquistas, editais aprovados ou parcerias importantes. Deixe o título em branco para esconder a faixa.
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+        required: false
+      - name: texto
+        label: Texto
+        widget: text
+        required: false
+      collapsed: false
+    - name: equipe
+      label: 8. Equipe
+      hint: Quem faz o Mulungu. Enquanto não houver foto, aparece um círculo colorido com o símbolo do Instituto.
+      widget: object
+      fields:
+      - name: diretora
+        label: Diretora Executiva (destaque)
+        hint: Aparece em destaque, com foto maior.
+        widget: object
+        fields:
+        - name: nome
+          label: Nome
+          widget: string
+        - name: cargo
+          label: Cargo
+          widget: string
+        - name: texto
+          label: Apresentação
+          hint: De 2 a 4 linhas sobre a trajetória e o papel no Instituto. Deixe em branco para mostrar Apresentação em breve.
+          widget: text
+          required: false
+        - name: foto
+          label: Foto
+          hint: Foto de rosto, quadrada, com boa luz. Ela é recortada em círculo automaticamente.
+          widget: image
+          required: false
+          choose_url: false
+        collapsed: false
+      - name: colegiado
+        label: Colegiado Executivo
+        hint: Cada bloco é uma pessoa. Clique em Adicionar para incluir alguém, na lixeira para remover e arraste para mudar a ordem.
+        widget: list
+        fields:
+        - name: nome
+          label: Nome
+          widget: string
+        - name: cargo
+          label: Cargo
+          widget: string
+        - name: texto
+          label: Apresentação
+          hint: Até 3 linhas. Deixe em branco para mostrar Apresentação em breve.
+          widget: text
+          required: false
+        - name: foto
+          label: Foto
+          hint: Foto de rosto, quadrada. Ela é recortada em círculo automaticamente.
+          widget: image
+          required: false
+          choose_url: false
+        label_singular: item
+        add_to_top: false
+        summary: '{{fields.nome}}'
+      - name: conselho_consultivo
+        label: Conselho Consultivo
+        hint: Um nome por caixa.
+        widget: list
+        field:
+          name: item
+          label: Conselho Consultivo
+          widget: string
+      - name: conselho_fiscal
+        label: Conselho Fiscal
+        hint: Um nome por caixa.
+        widget: list
+        field:
+          name: item
+          label: Conselho Fiscal
+          widget: string
+      collapsed: false
+    - name: transparencia
+      label: 9. Transparência
+      hint: Dados oficiais do Instituto. Mantenha sempre igual aos documentos, porque isso pesa em editais e parcerias.
+      widget: object
+      fields:
+      - name: texto
+        label: Texto
+        widget: text
+      - name: dados
+        label: Dados institucionais
+        hint: Cada bloco vira um cartão. Rótulo é o título pequeno, Informação é o conteúdo.
+        widget: list
+        fields:
+        - name: rotulo
+          label: Rótulo
+          hint: 'Exemplo: CNPJ'
+          widget: string
+        - name: valor
+          label: Informação
+          widget: string
+        label_singular: item
+        add_to_top: false
+        summary: '{{fields.rotulo}}'
+      collapsed: false
+    - name: contato
+      label: 10. Contato
+      hint: A seção vermelha do final do site. Campos em branco não aparecem.
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+        required: false
+      - name: texto
+        label: Texto
+        widget: text
+        required: false
+      - name: instagram
+        label: Instagram
+        hint: 'Só o nome do perfil, sem @ e sem link. Exemplo: instituto.mulungu'
+        widget: string
+        required: false
+      - name: whatsapp
+        label: WhatsApp
+        hint: 'Com DDD. Exemplo: (75) 99999-9999. O site cria o botão de conversa sozinho.'
+        widget: string
+        required: false
+      - name: email
+        label: E-mail
+        hint: Quando o e-mail @mulungu.org.br estiver pronto, coloque aqui.
+        widget: string
+        required: false
+      - name: local
+        label: Cidade
+        widget: string
+      collapsed: false
