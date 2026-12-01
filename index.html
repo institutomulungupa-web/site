@@ -191,10 +191,52 @@ footer a{text-decoration:none;opacity:.85}
   .numeros .wrap{grid-template-columns:1fr 1fr;gap:34px}
   .grade-eixos,.conselhos,.dados{grid-template-columns:1fr}
   .grade-equipe{grid-template-columns:1fr 1fr}
-  .diretora .foto-pessoa{max-width:240px;margin:0 auto}
+  .diretora{gap:22px;padding:26px 22px;text-align:center}
+  .diretora .foto-pessoa{width:min(200px,60%);margin:0 auto}
+  .diretora h3{font-size:1.9rem}
   .escola figure{order:0}
-  .contato .m-vertical{margin:0 auto 0 0;width:180px}
-  .sobre,.eixos,.programa,.equipe{padding:72px 0}
+  .contato .m-vertical{margin:0 auto 0 0;width:160px}
+  .sobre,.eixos,.programa,.equipe,.transparencia{padding:60px 0}
+  .contato{padding-top:60px}
+  footer{margin-top:56px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .topo{height:64px}
+  .topo .m-horizontal{width:150px}
+  nav{top:64px}
+  h2{font-size:2.1rem}
+  .hero{padding:28px 0 48px}
+  .hero .wrap{gap:36px}
+  .hero h1{font-size:2.5rem;margin:14px 0 18px}
+  .hero p.lead{font-size:1.05rem}
+  .hero .acoes .btn{flex:1;text-align:center}
+  .hero figure img{border-radius:160px 160px 16px 16px}
+  .sobre .wrap{gap:28px}
+  .sobre img{margin-top:22px}
+  .citacao{font-size:1.2rem;padding:20px}
+  .numeros{padding:44px 0}
+  .numeros strong{font-size:2.6rem}
+  .eixos header.sec{margin-bottom:32px}
+  .grade-eixos{gap:20px}
+  .eixo .foto{height:190px}
+  .eixo .corpo{padding:22px 22px 26px}
+  .eixo h3{font-size:1.7rem}
+  .transversal{flex-direction:column;align-items:flex-start;gap:10px}
+  .programa .wrap{gap:32px}
+  .programa img{aspect-ratio:4/3}
+  .conexao .m-conexao{width:220px}
+  .destaque{padding:40px 0}
+  .destaque strong{font-size:1.5rem}
+  .equipe h2{margin-bottom:26px}
+  .grade-equipe{gap:22px 14px}
+  .pessoa .foto-pessoa{width:72%}
+  .pessoa h4{font-size:.95rem}
+  .pessoa .cargo{letter-spacing:.06em}
+  .conselhos{margin-top:36px;gap:16px}
+  .dados div{padding:16px 18px}
+  .canais{margin-top:20px}
+  footer .wrap{flex-direction:column}
 }
 </style>
 </head>
