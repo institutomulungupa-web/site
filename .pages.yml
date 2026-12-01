@@ -1,0 +1,148 @@
+media:
+  input: img
+  output: /img
+  categories: [image]
+
+content:
+  - name: site
+    label: Conteúdo do site
+    type: file
+    path: _data/site.yml
+    format: yaml
+    fields:
+      - name: abertura
+        label: Abertura (topo do site)
+        type: object
+        fields:
+          - { name: localizacao, label: Texto pequeno acima do título, type: string }
+          - { name: titulo, label: Frase principal, type: text }
+          - { name: texto, label: Texto de apresentação, type: text }
+          - { name: foto, label: Foto do topo, type: image }
+
+      - name: quem_somos
+        label: Quem somos
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: foto, label: Foto, type: image }
+          - { name: paragrafos, label: Parágrafos, type: text, list: true }
+          - { name: citacao, label: Frase em destaque, type: text }
+
+      - name: numeros
+        label: Números do Instituto
+        type: object
+        list: true
+        fields:
+          - { name: valor, label: Número, type: string }
+          - { name: legenda, label: Legenda, type: string }
+
+      - name: eixos
+        label: Eixos de atuação
+        type: object
+        fields:
+          - { name: introducao, label: Texto de introdução, type: text }
+          - name: ancestralidade
+            label: Eixo Ancestralidade
+            type: object
+            fields:
+              - { name: frase, label: Frase, type: string }
+              - { name: texto, label: Texto, type: text }
+              - { name: foto, label: Foto, type: image }
+          - name: educacao
+            label: Eixo Educação
+            type: object
+            fields:
+              - { name: frase, label: Frase, type: string }
+              - { name: texto, label: Texto, type: text }
+              - { name: foto, label: Foto, type: image }
+          - name: economia_criativa
+            label: Eixo Economia Criativa
+            type: object
+            fields:
+              - { name: frase, label: Frase, type: string }
+              - { name: texto, label: Texto, type: text }
+              - { name: foto, label: Foto, type: image }
+          - name: territorio
+            label: Eixo Território
+            type: object
+            fields:
+              - { name: frase, label: Frase, type: string }
+              - { name: texto, label: Texto, type: text }
+              - { name: foto, label: Foto, type: image }
+          - { name: transversal, label: Texto sobre clima e sustentabilidade, type: text }
+
+      - name: conexao
+        label: Conexão Mulungu
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: itens, label: Itens da lista, type: string, list: true }
+          - { name: botao, label: Texto do botão, type: string }
+          - { name: link, label: Link do botão, type: string }
+          - { name: foto, label: Foto, type: image }
+
+      - name: escola
+        label: Empreendimento Criativo Escola
+        type: object
+        fields:
+          - { name: selo, label: Texto pequeno acima do título, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: paragrafos, label: Parágrafos, type: text, list: true }
+          - { name: etiquetas, label: Etiquetas, type: string, list: true }
+          - { name: foto, label: Foto, type: image }
+
+      - name: destaque
+        label: Faixa de destaque (azul)
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+
+      - name: equipe
+        label: Equipe
+        type: object
+        fields:
+          - name: diretora
+            label: Diretora Executiva (destaque)
+            type: object
+            fields:
+              - { name: nome, label: Nome, type: string }
+              - { name: cargo, label: Cargo, type: string }
+              - { name: texto, label: Apresentação, type: text }
+              - { name: foto, label: Foto, type: image }
+          - name: colegiado
+            label: Colegiado Executivo
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: Nome, type: string }
+              - { name: cargo, label: Cargo, type: string }
+              - { name: texto, label: Apresentação, type: text }
+              - { name: foto, label: Foto, type: image }
+          - { name: conselho_consultivo, label: Conselho Consultivo, type: string, list: true }
+          - { name: conselho_fiscal, label: Conselho Fiscal, type: string, list: true }
+
+      - name: transparencia
+        label: Transparência
+        type: object
+        fields:
+          - { name: texto, label: Texto, type: text }
+          - name: dados
+            label: Dados institucionais
+            type: object
+            list: true
+            fields:
+              - { name: rotulo, label: Rótulo, type: string }
+              - { name: valor, label: Informação, type: string }
+
+      - name: contato
+        label: Contato
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: instagram, label: Instagram (sem @), type: string }
+          - { name: whatsapp, label: WhatsApp com DDD, type: string }
+          - { name: email, label: E-mail, type: string }
+          - { name: local, label: Cidade, type: string }

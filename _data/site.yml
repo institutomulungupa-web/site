@@ -1,0 +1,130 @@
+abertura:
+  localizacao: Paulo Afonso, Bahia · Semiárido
+  titulo: O Mulungu floresce no semiárido quando tudo parece seco.
+  texto: Somos uma organização da sociedade civil que cuida da memória, dos saberes e da economia criativa do território, para que a energia que nasce aqui volte para quem sempre a gerou.
+  foto: /img/hero-lago.jpg
+
+quem_somos:
+  titulo: Um nome que é território e memória
+  foto: /img/origem.jpg
+  paragrafos:
+    - Paulo Afonso fica no encontro de quatro estados, numa das regiões de menor IDH do país. É uma cidade construída pela expansão energética e que, diferente de outras cidades de projeto, não se esvaziou, virou cidade viva, com bairros, cultura e memória.
+    - Um desses bairros é o Mulungu, que dá nome ao Instituto. Ele nasceu do deslocamento de comunidades e povos tradicionais para a formação do lago da Usina PA IV. É, ele mesmo, uma cicatriz viva de como a energia chegou ao território.
+    - Daí vem a contradição que nos move. Somos o território que levou luz ao Brasil e ainda falta energia para sustentar quem sempre viveu aqui. Os povos Kariri-Xocó, Truká-Tupan e Pankararé seguem presentes, artesãs ainda vendem por pouco o que vale muito, e a desigualdade continua visível nas ruas.
+    - O Instituto Mulungu nasceu em dezembro de 2025 para transformar essa história em caminho, valorizando saberes ancestrais, formando pessoas, fortalecendo a economia criativa e cuidando do território, a partir do bairro Mulungu e com os olhos abertos para o Brasil, a América Latina, o Caribe e a África.
+  citacao: Toda ação educativa é um ato de curadoria. Escolher o que se ensina é escolher que mundo se quer construir.
+
+numeros:
+  - valor: "2025"
+    legenda: ano de fundação
+  - valor: "4"
+    legenda: eixos de atuação
+  - valor: "5"
+    legenda: diretorias
+  - valor: "4"
+    legenda: estados no nosso entorno
+
+eixos:
+  introducao: Cada eixo tem símbolo e cores próprias, mas todos nascem do mesmo chão, o território e as pessoas que fazem dele um lugar de vida.
+  ancestralidade:
+    frase: Memória que orienta o futuro.
+    texto: Valorizamos a ancestralidade e a espiritualidade dos povos afro-brasileiros, quilombolas e indígenas, e guardamos a memória oral das comunidades como patrimônio vivo, não como peça de museu.
+    foto: /img/ancestralidade.jpg
+  educacao:
+    frase: Troca de saberes e formação.
+    texto: Encontros, cursos e programas de formação para crianças, jovens e adultos nas artes, na economia criativa, nas ciências e nos saberes do território.
+    foto: /img/educacao.jpg
+  economia_criativa:
+    frase: Cultura como geração de valor.
+    texto: Mapeamos quem produz cultura, criamos circuitos de venda e tecnologias sociais para que artesãs, artistas e produtores conheçam seu custo, seu cliente e sua rede.
+    foto: /img/economia-criativa.jpg
+  territorio:
+    frase: Pertencimento, cuidado e transformação.
+    texto: Atuamos a partir do bairro Mulungu na defesa de direitos, na memória dos lugares e no cuidado com a vida, a natureza e as diferenças culturais, hoje e para as próximas gerações.
+    foto: /img/territorio.jpg
+  transversal: Em cada eixo, buscamos o uso responsável dos recursos naturais e o equilíbrio do clima no semiárido.
+
+conexao:
+  titulo: Festa, música, tradição e renda
+  texto: O Conexão Mulungu junta quem produz cultura e quem quer conhecer, comprar e celebrar o que nasce no território. É encontro, é vitrine e é circuito de comercialização.
+  itens:
+    - Mapeamento de produtores culturais
+    - Feirinha criativa e artesanal
+    - Shows e atrações do território
+    - Tecnologias sociais para o microempreendedor criativo
+  botao: Acompanhe as edições
+  link: https://www.instagram.com/instituto.mulungu/
+  foto: /img/conexao.jpg
+
+escola:
+  selo: Em construção
+  titulo: Empreendimento Criativo Escola
+  paragrafos:
+    - Uma casa com quintal, loja e espaço de aprendizado, onde artesanato indígena, culinária ancestral e produção cultural convivem com formação e geração de renda.
+    - É o lugar onde o saber vira ofício e o ofício vira sustento.
+  etiquetas:
+    - Artesanato indígena
+    - Culinária ancestral
+    - Produção cultural
+    - Formação
+  foto: /img/escola-criativa.jpg
+
+destaque:
+  titulo: Programa de Aceleração Social AXIA Energia
+  texto: O Instituto Mulungu foi uma das 40 organizações aprovadas no programa, em parceria com o Instituto Phomenta. Uma jornada de fortalecimento em gestão, captação e comunicação.
+
+equipe:
+  diretora:
+    nome: Suzana Santana de Lima
+    cargo: Diretora Executiva
+    texto: ""
+    foto: ""
+  colegiado:
+    - nome: Emilly Beatrice de Brito Evaristo
+      cargo: Diretora Executiva Adjunta
+      texto: ""
+      foto: ""
+    - nome: Augusto Flávio da Silva Roque
+      cargo: Diretor Criativo
+      texto: ""
+      foto: ""
+    - nome: Romildo Alves de Barros Júnior
+      cargo: Diretor Administrativo-Financeiro
+      texto: ""
+      foto: ""
+    - nome: Paula Carolina Pereira Braga
+      cargo: Diretora Adm.-Financeira Adjunta
+      texto: ""
+      foto: ""
+  conselho_consultivo:
+    - Cláudio José Barbosa da Silva
+    - Mardo David Oliveira e Silva Carneiro
+    - Bruno Cardoso Gonçalves da Rocha
+  conselho_fiscal:
+    - Carlos Henrique Alves Limeira
+    - Carlos Henrique Brandão Gomes
+    - José Alan Cavalcanti de Brito
+
+transparencia:
+  texto: Trabalhamos com legalidade, transparência, impessoalidade, moralidade, publicidade, economicidade e eficiência. Relatórios e documentos serão publicados aqui.
+  dados:
+    - rotulo: Nome
+      valor: "Instituto Mulungu: Ancestralidade, Território, Clima e Economia Criativa (IMU)"
+    - rotulo: Natureza
+      valor: Associação civil sem fins lucrativos, de caráter científico-cultural
+    - rotulo: CNPJ
+      valor: 67.949.001/0001-58
+    - rotulo: Fundação
+      valor: 12 de dezembro de 2025
+    - rotulo: Sede
+      valor: Paulo Afonso, Bahia
+    - rotulo: Documentos
+      valor: Estatuto e relatórios em breve
+
+contato:
+  titulo: Seja parceiro do Mulungu
+  texto: Empresas, instituições, coletivos e pessoas que acreditam no território podem apoiar como parceiras, financiadoras ou associadas colaboradoras.
+  instagram: instituto.mulungu
+  email: ""
+  whatsapp: ""
+  local: Paulo Afonso, Bahia
