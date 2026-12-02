@@ -102,17 +102,13 @@ equipe:
   diretora:
     nome: Suzana Santana de Lima
     cargo: Diretora Executiva
-    texto: >-
-      Pedagoga e profissional da comunicação, com mais de dez anos de
+    texto: Pedagoga e profissional da comunicação, com mais de dez anos de
       experiência em marketing digital, produção audiovisual e produção
       cultural. Atua na construção de narrativas que conectam cultura,
-      identidade, território, ancestralidade e transformação social.
-
-
-      É diretora executiva do Instituto Mulungu, onde trabalha na articulação institucional, curadoria e desenvolvimento de projetos socioculturais, com foco na valorização dos saberes locais, no fortalecimento da economia criativa e na promoção da cultura como instrumento de transformação social.
-
-
-      Sua trajetória integra comunicação estratégica, audiovisual, educação e produção cultural, com compromisso com a diversidade, a representatividade e o fortalecimento das expressões culturais dos territórios.
+      identidade, território, ancestralidade e transformação social. Sua
+      trajetória integra comunicação estratégica, audiovisual, educação e
+      produção cultural, com compromisso com a diversidade, a representatividade
+      e o fortalecimento das expressões culturais dos territórios.
     foto: /img/selfie-sorridente-com-cachos-naturais-1-.png
   colegiado:
     - nome: Emilly Beatrice de Brito Evaristo
@@ -121,34 +117,18 @@ equipe:
       foto: ""
     - nome: Augusto Flávio da Silva Roque
       cargo: Diretor Criativo
-      texto: "Augusto Flávio é cofundador e Diretor Criativo Executivo do Instituto
-        Mulungu, onde responde pela curadoria e orientação artístico-cultural,
-        pela inovação em economia criativa, pela pesquisa e pelo desenvolvimento
-        de tecnologias sociais, e pela mobilização de artistas e comunidades
-        criativas. Doutor em Educação (UFBA), mestre em Educação e Diversidade
-        (UNEB) e pedagogo, começou como educomunicador socioambiental no
-        Semiárido, em projetos como o GEF/Caatinga, e desde então circula entre
-        educação, cultura e territórios. Foi supervisor pedagógico do Sesc-BA,
-        coordenador pedagógico do CDI Bahia e consultor de projetos culturais
-        por 14 anos, com experiência em captação por editais e leis de incentivo
-        e em prestação de contas. Hoje também é Superintendente Municipal de
-        Cultura de Paulo Afonso (BA) e curador do coletivo cinéfilo Cinético
-        Cine. No Mulungu, leva essa experiência para um trabalho de longo prazo:
-        criar condições para que saberes ancestrais, preocupação climática e
-        produção criativa local se envolvam a iniciativas de pequena escala, com
-        sustentabilidade simbólica e econômica."
+      texto: Augusto Flávio é doutor em Educação pela UFBA, mestre em Educação e
+        Diversidade pela UNEB e pedagogo. Com trajetória nas áreas de educação,
+        cultura e gestão de projetos, atua como Superintendente Municipal de
+        Cultura de Paulo Afonso e curador do coletivo Cinético Cine.
       foto: /img/74244497-4fed-43a8-bee6-ae5ab1951549.jpeg
     - nome: Romildo Alves de Barros Júnior
       cargo: Diretor Administrativo-Financeiro
-      texto: >-
-        Romildo Alves é pedagogo, multiartista e empreendedor cultural. Graduado
-        em Pedagogia e pós-graduado em História e Cultura do Brasil e em Arte e
-        Educação, atua há mais de duas décadas nas áreas de arte, cultura,
-        educação popular e políticas públicas, conectando ancestralidade,
-        criação e inovação.
-
-
-        É diretor e produtor de criação da ỌPẸ́ Produções e Assessoria Biocultural e diretor do Instituto Mulungu — Ancestralidade, Território, Clima e Economia Criativa. Também integra a Coordenação de Fomento e Iniciação Criativa da SECULTE de Paulo Afonso. Sua trajetória reúne experiências em produção executiva, curadoria, gestão cultural e direção artística, com atuação na realização de festivais, projetos culturais e ações formativas.
+      texto: Romildo Alves é pedagogo, multiartista e empreendedor cultural, com mais
+        de 20 anos de experiência nas áreas de arte, cultura e educação. É
+        diretor do Instituto Mulungu e da ỌPẸ́ Produções e Assessoria
+        Biocultural, além de atuar na Coordenação de Fomento e Iniciação
+        Criativa da SECULTE de Paulo Afonso.
       foto: /img/whatsapp-image-2026-12-01-at-11.02.11.jpeg
     - nome: Paula Carolina Pereira Braga
       cargo: Diretora Adm.-Financeira Adjunta
