@@ -155,7 +155,7 @@ transparencia:
     - rotulo: CNPJ
       valor: 67.949.001/0001-58
     - rotulo: Fundação
-      valor: 12 de dezembro de 2025
+      valor: Junho de 2025
     - rotulo: Sede
       valor: Paulo Afonso, Bahia
     - rotulo: Documentos
@@ -169,6 +169,6 @@ contato:
   whatsapp: (75) 99284-8438
   local: Paulo Afonso, Bahia
 aparencia:
-  titulos_maiusculas: true
+  titulos_maiusculas: false
   fonte_titulos: ""
   fonte_textos: ""
