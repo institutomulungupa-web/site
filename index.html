@@ -152,6 +152,10 @@ nav a:hover{color:var(--terracota)}
 .pessoa .foto-pessoa{width:78%;margin:0 auto 16px}
 .pessoa h4{font-size:1.05rem;line-height:1.3}
 .pessoa .cargo{margin:6px 0 8px;font-size:.72rem}
+.email-pessoa{margin:-6px 0 14px;font-size:.95rem}
+.diretora .email-pessoa a,.pessoa .email-pessoa a{color:var(--terracota);text-decoration:none;font-weight:600;border-bottom:1px solid currentColor}
+.diretora .email-pessoa a:hover,.pessoa .email-pessoa a:hover{color:var(--laranja)}
+.pessoa .email-pessoa{margin:-2px 0 8px;font-size:.8rem}
 .pessoa p{font-size:.9rem}
 .conselhos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}
 .conselhos div{background:var(--papel);border-radius:18px;padding:26px 28px}
@@ -431,6 +435,7 @@ footer a{text-decoration:none;opacity:.85}
       <div>
         <h3>{{ d.nome }}</h3>
         <p class="cargo">{{ d.cargo }}</p>
+        {% if d.email and d.email != "" %}<p class="email-pessoa"><a href="mailto:{{ d.email }}">✉ {{ d.email }}</a></p>{% endif %}
         {% if d.texto != "" and d.texto %}<p>{{ d.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% else %}<p class="em-breve">Apresentação em breve.</p>{% endif %}
       </div>
     </article>
@@ -438,7 +443,7 @@ footer a{text-decoration:none;opacity:.85}
     <div class="grade-equipe">
       {% assign cores = "var(--azul)|var(--rosa)|var(--terracota)|var(--verde)|var(--malva)|var(--mostarda)|var(--oliva)|var(--laranja)" | split: "|" %}
       {% for p in s.equipe.colegiado %}{% assign i = forloop.index0 | modulo: 8 %}
-      <article class="pessoa"><div class="foto-pessoa" style="--cor:{{ cores[i] }}">{% if p.foto != "" and p.foto %}<img src="{{ p.foto }}" alt="{{ p.nome }}">{% else %}<span class="marca m-simbolo" aria-hidden="true"></span>{% endif %}</div><h4>{{ p.nome }}</h4><p class="cargo">{{ p.cargo }}</p>{% if p.texto != "" and p.texto %}<p>{{ p.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% else %}<p class="em-breve">Apresentação em breve.</p>{% endif %}</article>
+      <article class="pessoa"><div class="foto-pessoa" style="--cor:{{ cores[i] }}">{% if p.foto != "" and p.foto %}<img src="{{ p.foto }}" alt="{{ p.nome }}">{% else %}<span class="marca m-simbolo" aria-hidden="true"></span>{% endif %}</div><h4>{{ p.nome }}</h4><p class="cargo">{{ p.cargo }}</p>{% if p.email and p.email != "" %}<p class="email-pessoa"><a href="mailto:{{ p.email }}">✉ {{ p.email }}</a></p>{% endif %}{% if p.texto != "" and p.texto %}<p>{{ p.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% else %}<p class="em-breve">Apresentação em breve.</p>{% endif %}</article>
       {% endfor %}
     </div>
 

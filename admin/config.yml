@@ -390,6 +390,11 @@ collections:
         - name: cargo
           label: Cargo
           widget: string
+        - name: email
+          label: E-mail
+          hint: Opcional. Aparece logo abaixo do cargo, com link para enviar mensagem. Use o e-mail do Instituto (@mulungu.org.br). Em branco, não aparece.
+          widget: string
+          required: false
         - name: texto
           label: Apresentação
           hint: De 2 a 4 linhas sobre a trajetória e o papel no Instituto. Deixe em branco para mostrar Apresentação em breve. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
@@ -421,6 +426,11 @@ collections:
         - name: cargo
           label: Cargo
           widget: string
+        - name: email
+          label: E-mail
+          hint: Opcional. Aparece logo abaixo do cargo, com link para enviar mensagem. Use o e-mail do Instituto (@mulungu.org.br). Em branco, não aparece.
+          widget: string
+          required: false
         - name: texto
           label: Apresentação
           hint: Até 3 linhas. Deixe em branco para mostrar Apresentação em breve. Para destacar, selecione a palavra e clique em B (negrito) ou I (itálico). Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
@@ -533,7 +543,7 @@ collections:
         required: false
       - name: email
         label: E-mail
-        hint: Quando o e-mail @mulungu.org.br estiver pronto, coloque aqui.
+        hint: 'E-mail geral do Instituto, que aparece na seção de contato. Hoje: contato@mulungu.org.br.'
         widget: string
         required: false
       - name: local

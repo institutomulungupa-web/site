@@ -102,6 +102,7 @@ equipe:
   diretora:
     nome: Suzana Santana de Lima
     cargo: Diretora Executiva
+    email: suzana@mulungu.org.br
     texto: Pedagoga e profissional da comunicação, com mais de dez anos de
       experiência em marketing digital, produção audiovisual e produção
       cultural. Atua na construção de narrativas que conectam cultura,
@@ -164,7 +165,7 @@ contato:
   texto: Empresas, instituições, coletivos e pessoas que acreditam no território
     podem apoiar como parceiras, financiadoras ou associadas colaboradoras.
   instagram: instituto.mulungu
-  email: institutomulungu.pa@gmail.com
+  email: contato@mulungu.org.br
   whatsapp: (75) 99284-8438
   local: Paulo Afonso, Bahia
 aparencia:
