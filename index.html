@@ -253,6 +253,25 @@ footer a{text-decoration:none;opacity:.85}
 .insta-flutuante svg{width:30px;height:30px;fill:#fff}
 @media (max-width:600px){.insta-flutuante{width:54px;height:54px;right:14px;bottom:80px}}
 </style>
+<!-- Google Analytics, Instituto Mulungu -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NSCPBFJR"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a');if(!a)return;
+  var h=a.getAttribute('href')||'',t=(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,80);
+  var onde=a.closest('.zap-flutuante,.insta-flutuante')?'botao_flutuante':(a.closest('header')?'menu':(a.closest('footer')?'rodape':((a.closest('section')||{}).id||'pagina')));
+  var ev=null;
+  if(/wa\.me|whatsapp/i.test(h))ev='clique_whatsapp';
+  else if(/instagram\.com/i.test(h))ev='clique_instagram';
+  else if(/^mailto:/i.test(h))ev='clique_email';
+  else if(/\.pdf($|\?)/i.test(h))ev='abriu_documento';
+  else if(h.charAt(0)==='#')ev=(onde==='menu'?'clique_menu':'clique_botao');
+  else if(/^https?:/i.test(h)&&h.indexOf(location.hostname)<0)ev='clique_link_externo';
+  if(ev)gtag('event',ev,{local:onde,texto:t,destino:h.replace(/^mailto:/,'')});
+},true);
+</script>
 </head>
 <body>
 
