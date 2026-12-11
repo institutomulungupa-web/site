@@ -1,6 +1,6 @@
 abertura:
   localizacao: Paulo Afonso, Bahia · Semiárido
-  titulo: O Mulungu floresce no semiárido quando tudo parece seco.
+  titulo: O Instituto Mulungu floresce no semiárido quando tudo parece seco.
   texto: Somos uma organização da sociedade civil que cuida da memória, dos
     saberes e da economia criativa do território, para que a energia que nasce
     aqui volte para quem sempre a gerou.
@@ -78,7 +78,7 @@ conexao:
     - Tecnologias sociais para o microempreendedor criativo
   botao: Acompanhe as edições
   link: https://www.instagram.com/instituto.mulungu/
-  foto: /img/conexao.jpg
+  foto: /img/135783f0-c765-42f3-8b2e-cd557c9d44ec.jpg
 escola:
   selo: Em construção
   titulo: Empreendimento Criativo Escola
@@ -115,7 +115,7 @@ equipe:
     - nome: Emilly Beatrice de Brito Evaristo
       cargo: Diretora Executiva Adjunta
       texto: ""
-      foto: ""
+      foto: /img/photo-shared-by-beatrice-brito-_-social-media-on-april-01-2026-tagging-oxentecangaco.pa..jpg
     - nome: Augusto Flávio da Silva Roque
       cargo: Diretor Criativo
       texto: Augusto Flávio é doutor em Educação pela UFBA, mestre em Educação e
@@ -131,9 +131,9 @@ equipe:
         Coordenação de Fomento e Iniciação Criativa da SECULTE de Paulo Afonso.
       foto: /img/whatsapp-image-2026-12-01-at-11.02.11.jpeg
     - nome: Paula Carolina Pereira Braga
-      cargo: Diretora Adm.-Financeira Adjunta
+      cargo: Diretora Adm - Financeira Adjunta
       texto: ""
-      foto: ""
+      foto: /img/photo-by-instituto-mulungu-in-paulo-afonso-bahia-with-paulacarolinapb..jpg
   conselho_consultivo:
     - Cláudio José Barbosa da Silva
     - Mardo David Oliveira e Silva Carneiro
@@ -158,10 +158,8 @@ transparencia:
       valor: Junho de 2025
     - rotulo: Sede
       valor: Paulo Afonso, Bahia
-    - rotulo: Documentos
-      valor: Estatuto e relatórios em breve
 contato:
-  titulo: Seja parceiro do Mulungu
+  titulo: Seja parceiro do Instituto Mulungu
   texto: Empresas, instituições, coletivos e pessoas que acreditam no território
     podem apoiar como parceiras, financiadoras ou associadas colaboradoras.
   instagram: instituto.mulungu
